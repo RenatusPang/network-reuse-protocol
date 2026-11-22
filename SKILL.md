@@ -58,7 +58,7 @@ Reject a candidate if any gate fails:
 - Never put credentials in prompts, examples, or logs.
 - Never bypass CAPTCHAs, rate limits, access controls, or account ownership checks.
 - Back up state, define rollback, and use least privilege before a sensitive change.
-- No new paid-service dependency. Record only measured savings; label estimates.
+- No new paid-service dependency; loading consumes context and may consume plan/API usage. Record only measured savings; label estimates.
 - When project rules and this protocol conflict, the stricter rule wins.
 - **Blocked step:** a client decline, failed gate, rule conflict, or missing access is reported once with options, not re-argued. See [blocked-and-unexecutable.md](references/blocked-and-unexecutable.md).
 

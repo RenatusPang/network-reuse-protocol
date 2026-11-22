@@ -1,4 +1,4 @@
-// Build a self-contained 3.3.1 release package in a temp or isolated directory.
+// Build a self-contained release package in a temp or isolated directory.
 // Repository-only maintainer tool; it is not copied into the installed package.
 // Usage: node tests/build-package.mjs [output-parent-dir]
 
@@ -18,6 +18,11 @@ const packageRoot = join(outputParent, 'network-reuse-protocol');
 function assert(condition, message) {
   if (!condition) throw new Error(message);
 }
+
+// Read the release version from the canonical body instead of hardcoding it.
+const skillText = readFileSync(join(repoRoot, 'SKILL.md'), 'utf8');
+const version = (skillText.match(/^\s*version:\s*"([^"]+)"/m) || [])[1] ?? 'unknown';
+const status = (skillText.match(/^\s*release_status:\s*"([^"]+)"/m) || [])[1] ?? 'unknown';
 
 function copyDir(source, target) {
   mkdirSync(target, { recursive: true });
@@ -57,7 +62,7 @@ try {
   walk(packageRoot);
   files.sort();
 
-  console.log('PASS - active 3.3.1 package built');
+  console.log('PASS - ' + status + ' ' + version + ' package built');
   console.log('package=' + packageRoot);
   console.log('name=' + basename(packageRoot));
   console.log('files=' + files.length);
