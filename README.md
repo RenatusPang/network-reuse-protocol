@@ -1,6 +1,6 @@
-# Network Reuse Protocol 3.3.1 · 全网复用模式
+# Network Reuse Protocol 3.4.1 · 全网复用模式
 
-**Active release.** 3.3.1 is an owner-authorized maintenance patch over 3.3.0, following a direct desktop Gemini review. The protocol is a portable work protocol for choosing proven solutions before building. It keeps the compact 3.1.0 reuse rule as the default for simple work and adds bounded discipline for high-risk, multi-agent, cost-sensitive, and long-lived work.
+**Active release.** 3.4.1 adds blocked-step handling on top of 3.3.1: what to do when a step cannot be completed. The protocol is a portable work protocol for choosing proven solutions before building. It keeps the compact 3.1.0 reuse rule as the default for simple work and adds bounded discipline for high-risk, multi-agent, cost-sensitive, and long-lived work.
 
 The canonical skill is [SKILL.md](SKILL.md). It uses Agent Skills frontmatter and has no executable runtime dependency. Loading its rules and optional references may consume context, plan quota, or API usage. No comparable measurement exists, so no savings percentage is claimed.
 
@@ -27,17 +27,30 @@ Directory references, checked 2026-11-14: [OpenAI local Skill locations](https:/
 
 | Item | State |
 | --- | --- |
-| Version | 3.3.1 |
+| Version | 3.4.1 |
 | Channel | active |
-| Supersedes | 3.3.0 |
-| Rollback baseline | annotated Git tag `v3.3.0` at `65319b4`; earlier tags retained |
+| Supersedes | 3.3.1 |
+| Rollback baseline | annotated Git tag `v3.3.1`; earlier tags retained |
 | License | MIT |
-| Release tag | `v3.3.1` |
+| Release tag | `v3.4.1` |
 | Production systems touched | none |
 
-## What changes in 3.3.1
+## What changes in 3.4.1
 
-This patch adds the client-specific quick start and moves bounded retrieval rules ahead of the search workflow. Complete unchanged reads are reused; partial reads, changed sources, post-write checks, and explicit freshness requests retain narrow exceptions. Source opening is distinct from another search round. No measured savings or new all-client compatibility claim is added.
+One rule family is added: **blocked steps**. A client decline, an inaccessible source, a failed hard gate, a rule conflict, or missing authority is treated as a blocked step with its own receipt, record, and handover — not as a failed task, and not as a reason to reopen the same question every turn.
+
+- Report a block once; do not restate an unchanged objection on later turns.
+- Hand proceed / substitute / defer / cancel, with cost, to the operator; then stop.
+- Do not rephrase the request until a client accepts it; label any substitute as a substitute.
+- Deliver unaffected parts independently; a blocked step does not block the task.
+- Never simulate blocked work or present a partial delivery as complete.
+- Record the block in `records/` so the next session reads it instead of rediscovering it.
+
+Details: [references/blocked-and-unexecutable.md](references/blocked-and-unexecutable.md). The body carries one boundary line and the reference carries the full rule, so the protocol body stays within its size budget. This rule set has not been run against a behavior scenario; see [Verification status](#verification-status).
+
+### Inherited 3.3.1 improvements
+
+3.3.1 added the client-specific quick start and moved bounded retrieval rules ahead of the search workflow. Complete unchanged reads are reused; partial reads, changed sources, post-write checks, and explicit freshness requests retain narrow exceptions. Source opening is distinct from another search round.
 
 ### Inherited 3.3.0 improvements
 
@@ -93,11 +106,13 @@ Document structure, isolated package references, and release status are checked 
 
 The five new scenario expectations were observed, including actual GitHub discovery of a direct existing-site redesign solution after a focused repair. A separate efficiency check failed because the client repeated successful reads/queries. X content access was unavailable. The evidence report preserves both failures and limits; this is not an all-pass behavior or savings claim.
 
+**3.4.1 is unverified.** The blocked-step rules were written from observed client behavior in an ordinary session; no behavior scenario, acceptance criterion, or test case has been run against them yet. Treat them as a draft rule set until a scenario is recorded in [tests/BEHAVIOR-EVIDENCE.md](tests/BEHAVIOR-EVIDENCE.md). The structural tests check links, frontmatter, and body size — not compliance.
+
 Historical 3.2.0 evidence: the four short behavior scenarios were run against the reviewed candidate in Codex CLI `0.166.0-alpha.5.1` with `deepseek/deepseek-flash`; they were not rerun for promotion. Other clients, automatic enforcement, real business flow (L3), long-term stability (L4), and savings remain unverified. The three project scenarios in [tests/test-cases.md](tests/test-cases.md) are read-only designs; no production account, ad plan, work order, or GEO publication was operated. See [tests/BEHAVIOR-EVIDENCE.md](tests/BEHAVIOR-EVIDENCE.md).
 
 ## Rollback
 
-The rollback baseline is annotated tag `v3.3.0` at `65319b4`; `v3.2.0` is also retained. The earlier 3.1.0 release remains at `v3.1.0` (`705dacf`). Restore a verified pre-update local snapshot; remove only files listed as newly added by that installation. Keep local records and other clients intact. To withdraw the remote release, revert the promotion merge in a new commit; never reset shared history or move published tags.
+The rollback baseline is annotated tag `v3.3.1`; `v3.3.0` (`65319b4`), `v3.2.0`, and `v3.1.0` (`705dacf`) are also retained. Restore a verified pre-update local snapshot; remove only files listed as newly added by that installation. Keep local records and other clients intact. To withdraw the remote release, revert the promotion merge in a new commit; never reset shared history or move published tags.
 
 ## License
 

@@ -2,6 +2,21 @@
 
 All notable changes to Network Reuse Protocol are recorded here. A changelog entry records the change; it does not by itself prove installation or business effect.
 
+## 3.4.1 — 2026-11-22
+
+Adds blocked-step handling. Rollback baseline: `v3.3.1`.
+
+- A client decline, an inaccessible source, a failed hard gate, a rule conflict, or missing authority is a blocked step, not a failed task.
+- Report a block once; do not restate an unchanged objection on later turns. Scope growth, a new fee, or materially new risk reopens the question; an unchanged block does not.
+- Hand proceed / substitute / defer / cancel, with cost, to the operator, then stop.
+- Do not rephrase the request until a client accepts it; label any substitute as a substitute.
+- Deliver unaffected parts independently and report the blocked part with its own receipt.
+- Never simulate blocked work, and never present a partial delivery as complete.
+- Record the block in `records/` so the next session reads it instead of rediscovering it.
+- The body carries one boundary line; the rule lives in `references/blocked-and-unexecutable.md` to stay inside the 5 KB budget. Core loop and hard-gate wording were compacted without dropping a rule.
+- Not verified by a behavior scenario. Structural tests check links, frontmatter, and body size only.
+- No private client extension, local research library, or unpublished decision record is published.
+
 ## 3.3.1 — 2026-11-14
 
 Owner-authorized maintenance patch following a direct discussion with desktop Gemini. Rollback baseline: `v3.3.0` (`65319b4`).

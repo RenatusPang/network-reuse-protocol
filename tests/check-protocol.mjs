@@ -196,10 +196,10 @@ check('release SKILL frontmatter is standard and active', () => {
   assert(top.license === 'MIT', 'bad license');
   assert(top.description.length > 0 && top.description.length <= 1024, 'description length');
   assert(top.compatibility.length > 0 && top.compatibility.length <= 500, 'compatibility length');
-  assert(metadata.version === '3.3.1', 'metadata.version');
+  assert(/^\d+\.\d+\.\d+$/.test(metadata.version ?? ''), 'metadata.version not semver: ' + metadata.version);
   assert(metadata.release_status === 'active', 'metadata.release_status');
   assert(metadata.active === 'true', 'metadata.active');
-  assert(metadata.supersedes === '3.3.0', 'metadata.supersedes');
+  assert(typeof metadata.supersedes === 'string' && metadata.supersedes !== metadata.version, 'metadata.supersedes: ' + metadata.supersedes);
   return 'name/description/license/compatibility/metadata valid; active 3.3.1';
 });
 

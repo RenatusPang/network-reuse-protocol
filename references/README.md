@@ -12,6 +12,7 @@
 | [security-governance.md](security-governance.md) | Any change beyond read-only, or any untrusted input | A pure read of trusted local material |
 | [validation.md](validation.md) | You are about to claim a result works | You are only reporting a fact or a draft |
 | [knowledge-retention.md](knowledge-retention.md) | A result is durable, reusable, or expensive to rediscover | The result is transient or already recorded |
+| [blocked-and-unexecutable.md](blocked-and-unexecutable.md) | A step cannot be completed: client decline, inaccessible source, failed gate, rule conflict, missing authority | Every step completed normally |
 
 The core body is [../SKILL.md](../SKILL.md). Templates are in [../templates/](../templates/README.md). Tests are in `../tests/`.
 
