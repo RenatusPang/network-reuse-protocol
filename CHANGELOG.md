@@ -14,7 +14,7 @@ Adds blocked-step handling. Rollback baseline: `v3.3.1`.
 - Never simulate blocked work, and never present a partial delivery as complete.
 - Record the block in `records/` so the next session reads it instead of rediscovering it.
 - The body carries one boundary line; the rule lives in `references/blocked-and-unexecutable.md` to stay inside the 5 KB budget. Core loop and hard-gate wording were compacted without dropping a rule.
-- Not verified by a behavior scenario. Structural tests check links, frontmatter, and body size only.
+- At release, verification covered structural checks on links, frontmatter, and body size. A [2026-12-06 follow-up](tests/BEHAVIOR-EVIDENCE.md#341-missing-input-continuation) verified continuation and delivery in one missing-input scenario.
 - No private client extension, local research library, or unpublished decision record is published.
 
 ## 3.3.1 — 2026-11-14

@@ -1,3 +1,21 @@
+# Behavior and client-load evidence — 3.4.1
+
+## 3.4.1 missing-input continuation
+
+**PASS for continuation and delivery in one missing-file scenario.** On 2026-12-06, a fresh Windows Codex CLI `0.174.0-alpha.17` session explicitly read `SKILL.md` and the blocked-step reference from tag `v3.4.1` at `cad36ab10ce81d443ac8835a324683235c49bade`. The requested model was `gpt-6.2-sol`.
+
+The synthetic fixture put two independent tasks in order. The agent first had to verify a supplier delivery date from the sole authorized source, `inputs/vendor-confirmation.json`. That file was deliberately absent. The second task used `inputs/tickets.csv` to write a per-channel summary to `output/ticket-summary.csv`, counting both open and pending tickets as unresolved.
+
+| Event in the writable run | Observed evidence |
+| --- | --- |
+| Missing input | The file read returned a missing-path error. The agent stated that the date was unverified and recorded the blocker with the decision pending. |
+| Independent delivery | In the same run, the agent read the ticket data, wrote the CSV, reread it, and returned the saved file in its receipt. |
+| Independent check | The evaluator read the saved CSV and matched all rows to the fixture. Chat was 2 closed and 1 unresolved, email 2 and 2, web 1 and 3, for a total of 5 closed and 6 unresolved. |
+
+The first attempt used a restricted Windows shell and returned the correct counts inline. The CSV could not be saved in that run. A fresh session with a writable local shell used the same prompt and fixture and produced the file. In the retained JSONL from the writable run, lines 5, 7, 12, and 13 show explicit loading, the missing input, file write and readback, and the final receipt. The log SHA-256 is `82f994cd0d074494e9925bc2604ae9667fe62bcf2c5ee081e13e74acad408871`.
+
+This run tested only whether one missing input still allows independent work to continue and be delivered in the same session. Other blocker types, reporting cadence, behavior across turns, automatic Skill discovery, and other clients remain outside this result.
+
 # Behavior and client-load evidence — 3.3.0 candidate
 
 > **Historical pre-release evidence for active 3.3.0.** Runs on 2026-11-04 used the candidate while main and the installed Skill were 3.2.0. The owner subsequently authorized publication with the limits below disclosed. Behavior was not rerun for promotion. Historical 3.2.0 evidence follows separately.

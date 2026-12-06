@@ -46,7 +46,7 @@ One rule family is added: **blocked steps**. A client decline, an inaccessible s
 - Never simulate blocked work or present a partial delivery as complete.
 - Record the block in `records/` so the next session reads it instead of rediscovering it.
 
-Details: [references/blocked-and-unexecutable.md](references/blocked-and-unexecutable.md). The body carries one boundary line and the reference carries the full rule, so the protocol body stays within its size budget. This rule set has not been run against a behavior scenario; see [Verification status](#verification-status).
+Details: [references/blocked-and-unexecutable.md](references/blocked-and-unexecutable.md). The body carries one boundary line and the reference carries the full rule, so the protocol body stays within its size budget. See [Verification status](#verification-status) for the scope of the behavior check.
 
 ### Inherited 3.3.1 improvements
 
@@ -106,7 +106,7 @@ Document structure, isolated package references, and release status are checked 
 
 The five new scenario expectations were observed, including actual GitHub discovery of a direct existing-site redesign solution after a focused repair. A separate efficiency check failed because the client repeated successful reads/queries. X content access was unavailable. The evidence report preserves both failures and limits; this is not an all-pass behavior or savings claim.
 
-**3.4.1 is unverified.** The blocked-step rules were written from observed client behavior in an ordinary session; no behavior scenario, acceptance criterion, or test case has been run against them yet. Treat them as a draft rule set until a scenario is recorded in [tests/BEHAVIOR-EVIDENCE.md](tests/BEHAVIOR-EVIDENCE.md). The structural tests check links, frontmatter, and body size — not compliance.
+**3.4.1 behavior check passed for one missing-input scenario.** On 2026-12-06, Codex CLI explicitly loaded the tagged Skill, left a delivery date unverified when its sole source was missing, and saved and checked the independent ticket summary. The result covers continuation and delivery in that one scenario. [Scenario evidence and limits](tests/BEHAVIOR-EVIDENCE.md#341-missing-input-continuation).
 
 Historical 3.2.0 evidence: the four short behavior scenarios were run against the reviewed candidate in Codex CLI `0.166.0-alpha.5.1` with `deepseek/deepseek-flash`; they were not rerun for promotion. Other clients, automatic enforcement, real business flow (L3), long-term stability (L4), and savings remain unverified. The three project scenarios in [tests/test-cases.md](tests/test-cases.md) are read-only designs; no production account, ad plan, work order, or GEO publication was operated. See [tests/BEHAVIOR-EVIDENCE.md](tests/BEHAVIOR-EVIDENCE.md).
 
