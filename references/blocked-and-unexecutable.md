@@ -1,40 +1,31 @@
 # Blocked and unexecutable steps
 
-> Load when a step cannot be completed: the client declines it, a required source is inaccessible, a hard gate fails, or an instruction conflicts with a stronger rule.
+> Load when an authorized step fails, cannot start, or returns an uncertain outcome.
 
-A blocked step is a normal outcome, not a failed task. It gets its own receipt and its own record.
+## Diagnose the condition
 
-## What counts as blocked
-
-| Condition | Example |
+| Condition | Action |
 | --- | --- |
-| Client-side decline | The model will not perform an otherwise authorized action |
-| Inaccessible source | A user-named platform cannot be read |
-| Hard gate failure | License, security, environment, authority, privacy, or budget gate fails |
-| Rule conflict | A project rule and this protocol disagree |
-| Missing authority | The action needs an approval the operator has not given |
+| Temporary read failure or recoverable local error | Check the cause and use a bounded retry or a reversible repair within the current authority. Follow existing retry limits. Use an equivalent authorized tool when it reaches the same required source. Stop retrying when the condition persists or the risk changes. |
+| Write outcome unknown | Read the owning system's current state or receipt using the operation's identifier before retrying. Accept the write only when its full expected effect is confirmed. Retry only with authoritative evidence that the write did not land and when a retry is safe under the existing authority. A delayed or inconclusive lookup, a partial write, or a mismatched receipt leaves the write and its dependents pending. |
+| Missing required input, source, access, or approval | Identify the precise prerequisite. Keep that step pending. Offer a substitute only if it is permitted and label it in the receipt. Ask for a decision when the substitute changes the requested source, deliverable, scope, cost, or risk. |
+| Hard gate failure or stronger rule conflict | Pause the affected operation and explain the governing requirement. Offer an allowed alternative where available. Rephrasing or moving to another tool gives no additional authority. |
+| Failed implementation verification | Pause repeated patching and consult existing solutions before revisiting the design. Diagnose missing prerequisites or uncertain writes using the matching condition above. |
 
-## Rules
+## Continue independent work
 
-- **Report once.** At the point of failure, state what cannot be done and why, in plain terms. One report per block.
-- **Do not re-litigate on later turns.** An unchanged block is settled. Repeating the same objection is not diligence; it is noise. Only scope growth, a new fee, or materially new risk reopens the question.
-- **Hand the decision to the operator.** Name the options — proceed, substitute, defer, cancel — with their cost. Then stop.
-- **Do not rewrite the request to pass a check.** Rephrasing an instruction until a client accepts it falsifies the operator's intent. If a substitute deliverable is used, name it and label it as a substitute in the receipt.
-- **Record the block.** Write the reason, the affected step, the operator decision, and the date to `records/`. The next session reads the record instead of rediscovering the block.
-- **A blocked step does not block the task.** Deliver every independent part and report the blocked part separately with its own receipt.
-- **Never simulate the blocked work.** No placeholder passed off as a real result, no fabricated success, no partial delivery presented as complete.
+Pause the affected step and its dependents. A deliverable can continue when its inputs, permissions, and verified prerequisites hold and its execution does not change or depend on the blocked or uncertain state. Check shared accounts, quotas, cross-file invariants, and downstream rules that might treat a partial artifact as final. Keep draft-only work out of delivery channels. Finish and verify independent work while any needed decision is pending. When all remaining work shares the blocked prerequisite, report the smallest action needed and stop.
+
+Use the appropriate project record for one receipt per blocker. Record the affected step, evidence, date, available options and their cost, any decision, and what was delivered. Progress can point to the receipt. Reuse it in later turns while the condition is unchanged. Recheck when relevant evidence, authorization, scope, cost, or risk changes, or when the operator asks for a fresh check. Before resuming, verify the prerequisite and current state, including changes made since the pause. Reuse unchanged completed work and resume only the affected pending or changed parts within existing authority. Recheck consistency if the resumed work changes a combined deliverable.
+
+Keep unverified steps pending in delivery reports. Label permitted substitute work as a substitute and identify any unfulfilled requirement.
 
 ## Receipt for a blocked step
 
-    BLOCKED: <step>
-    Reason: <one line>
-    Evidence: <what was checked>
-    Options: <proceed / substitute / defer / cancel, with cost>
-    Decision: <pending owner>
-    Unaffected: <parts delivered>
+    BLOCKED: <affected step and dependents>
+    Evidence: <observed condition and date>
+    Next action: <smallest prerequisite or applicable options and cost>
+    Decision: <pending, deferred, canceled, or authorized>
+    Delivered: <independent work and validation>
 
-Keep it short. A block reported clearly in one turn is worth more than five turns of restated concern.
-
-## What this section does not do
-
-This governs how a block is reported and handed over. It does not create authority the operator lacks, and it does not remove a rule the client is bound by. Where the client's own policy is stricter, that policy wins — record the block and deliver the unaffected parts.
+Use the existing project record or `records/` when appropriate. Retain only the details needed for a later handover.
