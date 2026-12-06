@@ -59,7 +59,7 @@ Use [../templates/task-handoff.md](../templates/task-handoff.md).
 | 待执行 | decision made, no execution yet | 执行中 |
 | 执行中 | a named owner is changing state | 待验收 or 阻塞 |
 | 待验收 | artifact ready, acceptance pending | 已完成 or 执行中 |
-| 已完成 | acceptance passed, evidence attached | none |
+| 已完成 | every required acceptance check passed for the agreed scope, evidence attached | none |
 | 阻塞 | cannot progress without a named dependency | 待领取, 研究中, or 待执行 |
 
 Rules:
@@ -78,6 +78,7 @@ Rules:
 - Never include credentials, cookies, private keys, or personal data.
 - The receiver must be able to act without repeating the research.
 - The sender remains accountable for the quality of the handoff.
+- For shared writes, record the current writer, exact write scope, and starting state revision or receipt in the existing handoff. A writer transfer takes effect after the previous writer has stopped and the new writer confirms ownership and current state. On revision drift or overlapping ownership, pause the affected write and reconcile. Use a conditional write where the interface supports it. [Git conditional ref updates](https://git-scm.com/docs/git-update-ref)
 - If the receiver finds a contradiction, stop and return it; do not silently change the decision.
 
 ## Anti-duplication

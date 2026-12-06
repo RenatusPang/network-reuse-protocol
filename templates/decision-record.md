@@ -10,6 +10,7 @@
 | Date | <yyyy-mm-dd> |
 | Owner | <role> |
 | Status | <proposed / accepted / superseded / rejected> |
+| Last verified | <yyyy-mm-dd or unverified> |
 | Review by | <yyyy-mm-dd> |
 | Related task | <NRP-...> |
 
@@ -49,4 +50,4 @@
 
 ## Notes
 
-<Assumptions, unknowns, and the next review trigger.>
+<Assumptions, unknowns, and the next review trigger. Treat an overdue record as a lead until its decisive evidence is checked.>

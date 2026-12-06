@@ -37,5 +37,5 @@
 - Measured saving = baseline cost - actual cost, same scope and period.
 - Do not claim a percentage without the baseline and evidence.
 - Do not double-count a subscription and its included usage.
-- Record the price source; prices change.
+- Record the usage surface, accounting scope, and dated price source. Count disjoint units once. Keep totals and their component counters distinct.
 - Keep secrets out of the ledger.

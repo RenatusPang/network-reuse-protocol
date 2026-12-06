@@ -13,6 +13,7 @@
 | Author | <name> |
 | Verifier | <name; must differ for high-risk> |
 | Approval | <reference for any L3 action> |
+| Target acceptance | <agreed level and required checks for this scope> |
 
 ## L1 — file and code
 
@@ -72,6 +73,7 @@ If L3 was not authorized, write "not tested"; do not substitute a mock.
 - L3: <pass/fail/not tested/not authorized>
 - L4: <pass/fail/not claimable>
 - Release decision: <draft / ready for independent review / accepted / rejected>
+- Required checks still pending: <checks or none>
 - Remaining work:
 
 ## Integrity
@@ -81,3 +83,4 @@ If L3 was not authorized, write "not tested"; do not substitute a mock.
 - [ ] No secrets or personal data.
 - [ ] The verifier did not rewrite the artifact.
 - [ ] Claims do not exceed the levels tested.
+- [ ] Acceptance is supported by evidence for every required check in the agreed scope.

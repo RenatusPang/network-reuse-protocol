@@ -73,10 +73,10 @@ A 3.75 is not automatically a reuse decision. The gates and the decision rules s
 | --- | --- |
 | REUSE | Every gate passes; fit ≥ 4; validation ≥ 3; integration cost is small; exit is acceptable |
 | COMPOSE | Two or more candidates each pass gates and cover distinct needs; the seam is tested or bounded |
-| ADAPT | The core fit is ≥ 4; the gap is narrow; the license allows modification; a maintenance owner exists |
-| BUILD | No candidate reaches fit ≥ 3, or every candidate fails a gate, and build cost is lower than adaptation |
+| ADAPT | The proposed adaptation passes its hard gates, has core fit ≥ 4, closes a narrow gap, and has a maintenance owner |
+| BUILD | No eligible reuse, composition, or adaptation meets the requirement, and the scoped build passes its own gates and is justified by the cost comparison |
 
-These are defaults. A high-risk task may require stronger evidence. A simple task may need only one primary source and one smoke test.
+These thresholds are defaults. When a plausible candidate could still pass after one decision-changing check, keep the choice pending for that check. A high-risk task may require stronger evidence. A simple task may need only one primary source and one smoke test.
 
 ## Cost comparison
 

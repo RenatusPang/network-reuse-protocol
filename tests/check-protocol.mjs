@@ -1,4 +1,4 @@
-// Active 3.3.1 release checks; preserve the published 3.3.0 rollback baseline.
+// Structural, release identity, and rollback checks.
 // Dependency-free Node 18+ test. Run from any working directory:
 //   node tests/check-protocol.mjs
 
@@ -11,7 +11,7 @@ import { execFileSync } from 'node:child_process';
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(here, '..');
 const changelog = resolve(repoRoot, 'CHANGELOG.md');
-const baselineMain = '65319b4f70a0ed583d81d417fe377676cf5ca490';
+const skillPath = resolve(repoRoot, 'SKILL.md');
 
 let passed = 0;
 let failed = 0;
@@ -51,9 +51,9 @@ function walk(dir) {
 }
 
 function check(name, fn) {
-  // The mutation suite targets these two checks only; no repeated network checks.
+  // Mutation checks stay local and skip network checks.
   if (process.argv.includes('--search-regression') &&
-    !['release SKILL frontmatter is standard and active', 'search quality contract and five regression scenarios'].includes(name)) return;
+    !['release SKILL frontmatter is standard and active', 'release status is explicit; historical records stay historical', 'search quality contract and five regression scenarios'].includes(name)) return;
   const number = passed + failed + skipped + 1;
   try {
     const detail = fn();
@@ -199,8 +199,8 @@ check('release SKILL frontmatter is standard and active', () => {
   assert(/^\d+\.\d+\.\d+$/.test(metadata.version ?? ''), 'metadata.version not semver: ' + metadata.version);
   assert(metadata.release_status === 'active', 'metadata.release_status');
   assert(metadata.active === 'true', 'metadata.active');
-  assert(typeof metadata.supersedes === 'string' && metadata.supersedes !== metadata.version, 'metadata.supersedes: ' + metadata.supersedes);
-  return 'name/description/license/compatibility/metadata valid; active 3.3.1';
+  assert(/^\d+\.\d+\.\d+$/.test(metadata.supersedes ?? '') && metadata.supersedes !== metadata.version, 'metadata.supersedes: ' + metadata.supersedes);
+  return 'name/description/license/compatibility/metadata valid; active ' + metadata.version;
 });
 
 check('SKILL body is within 100 lines and 5 KB', () => {
@@ -221,7 +221,16 @@ check('release status is explicit; historical records stay historical', () => {
   const readme = read(resolve(repoRoot, 'README.md'));
   assert(readme.includes('**Active release.**'), 'README active-release statement missing');
   assert(read(resolve(repoRoot, 'SKILL.md')).includes('Active release.'), 'SKILL release statement missing');
-  assert(readme.includes('`v3.1.0`'), 'README rollback tag missing');
+  const { metadata } = parseFrontmatter(read(skillPath));
+  const releaseHeadings = [
+    ['README.md', 'Network Reuse Protocol ' + metadata.version + ' · 全网复用模式'],
+    ['DESIGN.md', 'Design — Network Reuse Protocol ' + metadata.version],
+    ['COMPATIBILITY.md', 'Compatibility — Network Reuse Protocol ' + metadata.version],
+  ];
+  for (const [file, heading] of releaseHeadings) {
+    assert(read(resolve(repoRoot, file)).split('\n', 1)[0] === '# ' + heading, file + ' release heading differs from SKILL.md');
+  }
+  assert(readme.includes('`v' + metadata.supersedes + '`'), 'README rollback tag missing');
   assert(bad.length === 0, bad.join('; '));
   return 'release status checked across ' + markdownFiles().length + ' Markdown files';
 });
@@ -379,6 +388,8 @@ check('no package manager or service dependency was added', () => {
 
 check('release changelog preserves release history', () => {
   const changes = read(changelog);
+  const { metadata } = parseFrontmatter(read(skillPath));
+  assert(changes.includes('## ' + metadata.version + ' — '), 'current changelog entry missing');
   assert(changes.includes('## 3.3.1 — 2026-11-14'), '3.3.1 patch entry missing');
   assert(changes.includes('## 3.3.0 — 2026-11-04'), '3.3.0 release entry missing');
   assert(changes.includes('## 3.2.0 — 2026-11-03'), '3.2.0 changelog entry missing');
@@ -387,49 +398,51 @@ check('release changelog preserves release history', () => {
   assert(decisions.includes('Promote 3.3.0 to the active release'), 'promotion decision index entry missing');
   assert(decisions.includes('| accepted |'), 'promotion decision status missing');
   assert(decisions.includes('| superseded |'), 'old decision is not marked superseded');
-  return '3.3.1 patch active; prior release decisions preserved';
+  return metadata.version + ' changelog entry and prior release history verified';
 });
 
 check('remote main is independently verified', () => {
+  const mainRef = 'refs/heads/main';
+  const { metadata } = parseFrontmatter(read(skillPath));
+  const rollbackRef = `refs/tags/v${metadata.supersedes}`;
   let output;
-  let head;
+  let originMain;
+  let rollbackObject;
   try {
-    output = git(['ls-remote', 'origin', 'refs/heads/main']);
-    head = git(['rev-parse', 'HEAD']);
+    originMain = git(['rev-parse', 'refs/remotes/origin/main']);
+    rollbackObject = git(['rev-parse', rollbackRef]);
+    output = git(['ls-remote', 'origin', mainRef, rollbackRef]);
   } catch (error) {
     throw unavailable('remote main check', error);
   }
-  const line = output.split('\n').find((item) => item.trim());
-  assert(line, 'remote returned no main ref');
-  const [sha, ref] = line.trim().split(/\s+/);
-  assert(ref === 'refs/heads/main', 'unexpected ref: ' + ref);
-  assert(sha === baselineMain || sha === head, 'remote main is neither rollback baseline nor this release: ' + sha);
-  return 'remote main=' + sha.slice(0, 7) + (sha === baselineMain ? ' (rollback baseline)' : ' (release head)');
+  const refs = new Map(output.split('\n').filter(Boolean).map((line) => {
+    const [sha, ref] = line.trim().split(/\s+/);
+    return [ref, sha];
+  }));
+  assert(refs.get(mainRef) === originMain, 'origin/main tracking ref differs from remote main');
+  assert(refs.get(rollbackRef) === rollbackObject, 'remote rollback tag differs from local ' + rollbackRef);
+  return 'remote main=' + originMain.slice(0, 7) + '; rollback tag matches origin';
 });
 
 check('local Git and rollback tag are consistent', () => {
-  let main;
-  let origin;
+  const { metadata } = parseFrontmatter(read(skillPath));
+  const rollbackRef = `refs/tags/v${metadata.supersedes}`;
+  let originMain;
   let head;
   let tagType;
   let tagCommit;
-  let branch;
   try {
-    main = git(['rev-parse', 'main']);
-    origin = git(['rev-parse', 'origin/main']);
+    originMain = git(['rev-parse', 'refs/remotes/origin/main']);
     head = git(['rev-parse', 'HEAD']);
-    tagType = git(['cat-file', '-t', 'v3.3.0']);
-    tagCommit = git(['rev-parse', 'v3.3.0^{commit}']);
-    branch = git(['branch', '--show-current']);
+    tagType = git(['cat-file', '-t', rollbackRef]);
+    tagCommit = git(['rev-parse', rollbackRef + '^{commit}']);
   } catch (error) {
     throw unavailable('local Git check', error);
   }
-  assert(main === origin, 'local main ' + main + ' != origin/main ' + origin);
-  assert(main === baselineMain || main === head, 'local main is neither rollback baseline nor this release');
-  if (branch === 'main') assert(main === head, 'on main but HEAD differs from main');
-  assert(tagType === 'tag', 'v3.3.0 is not an annotated tag');
-  assert(tagCommit === baselineMain, 'v3.3.0 ' + tagCommit + ' != rollback baseline ' + baselineMain);
-  return 'local main=origin/main=' + main.slice(0, 7) + '; v3.3.0=' + tagCommit.slice(0, 7);
+  assert(tagType === 'tag', rollbackRef + ' is not an annotated tag');
+  assert(git(['merge-base', originMain, head]) === originMain, 'checkout does not contain the current origin/main');
+  assert(git(['merge-base', tagCommit, originMain]) === tagCommit, 'rollback tag is outside the main history');
+  return 'origin/main=' + originMain.slice(0, 7) + ' is in HEAD; v' + metadata.supersedes + '=' + tagCommit.slice(0, 7);
 });
 
 check('README links every capability reference', () => {

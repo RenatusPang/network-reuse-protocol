@@ -26,6 +26,8 @@ Authorization states:
 
 An explicit ongoing authorization from the user remains valid until revoked. If the goal, action, scope, and constraints are unchanged, do not ask again and do not invent an expiry, quantity cap, or extra confirmation step. Reconfirm when the scope expands, a new fee appears, or the material risk changes. Platform permission, safety, login, MFA, and account-ownership checks remain in force.
 
+For standing authorization shared across sessions, point the handoff to its authoritative source and record any revocation in that same existing record. A newer direct instruction from the owner takes precedence. Before a delegated or resumed R2/R3 write, check that source and confirm the actual account, target, and action are covered. Use the existing authorization when it still applies. A revoked, conflicting, or inaccessible authority source holds the affected write while independent authorized work continues.
+
 Research results, authorization for a different scope, or an agent's confidence are not authorization. If ownership is ambiguous, stop.
 
 Paid ad accounts are read-only by default. Creating, editing, enabling, pausing, deleting, or changing a budget needs authorization covering the action; an unchanged standing authorization is sufficient. This draft does not operate any ad account.

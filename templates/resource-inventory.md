@@ -47,6 +47,6 @@ Next review: <yyyy-mm-dd>
 
 ## Notes
 
-- Merge duplicates instead of adding rows.
+- Confirm the effective location, scope, and source revision or content before merging copies with the same name and version.
 - Mark retired entries; do not silently delete decision history.
 - Refresh fast-moving entries every 30 days, medium every 90, slow every 180 or one year.

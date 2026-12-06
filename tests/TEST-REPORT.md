@@ -1,4 +1,27 @@
-# Test report — Network Reuse Protocol 3.3.1
+# Network Reuse Protocol test report
+
+## Whole-protocol candidate review — 2026-12-06
+
+Codex and Antigravity used the tagged v3.4.1 Skill in Standard mode. Codex reviewed search, selection, inventory, and cost. Antigravity directly read the other four capability references in an isolated CLI workspace and reviewed the proposed changes in a second turn. Candidate revisions build on `6f884f04bb8d9dbefaa61575b71c152c7f05380c`. Published release evidence remains in [BEHAVIOR-EVIDENCE.md](BEHAVIOR-EVIDENCE.md).
+
+| Capability | Decision | What the review checked or changed |
+| --- | --- | --- |
+| Global search | Retain | Keep direct named-source checks, evidence labels, bounded follow-up, and targeted reads. The blocked named-source fixture checks that a nearby draft stays unverified. |
+| Solution selection | Adapt | Keep hard gates ahead of scores. Evaluate gates on the proposed adaptation or build, and leave a decision pending when one targeted check could resolve a viable option. |
+| Resource inventory | Adapt | Confirm effective path, scope, and content before retiring or swapping copies. A local comparison found differently worded copies with the same 3.4.1 label. |
+| AI cost | Adapt | Use each surface's accounting contract. OpenAI Responses reports cache categories within total input on applicable models, while Claude Messages exposes separate categories. Ledger counts cover disjoint units and retain source dates. [OpenAI](https://developers.openai.com/api/docs/guides/prompt-caching) · [Claude](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) |
+| Multi-agent handoff | Adapt | Keep the existing ten fields and add writer, scope, and starting revision inside the existing plan when shared writes are involved. Reconcile any overlap or drift before writing. [Git conditional ref updates](https://git-scm.com/docs/git-update-ref) |
+| Security and authority | Adapt | Use the existing shared authority source for delegated or resumed writes. Check revocation and the actual target. Continue under a still-valid standing authorization. |
+| L1–L4 acceptance | Adapt | Name the target and keep each level's actual evidence. A lower-level result can be delivered while required higher-level acceptance remains pending. |
+| Knowledge retention | Adapt | Check freshness when reading a record for a decision. The three expired watch entries are stale until refreshed. Their original evidence dates are preserved. |
+
+Cross-cutting change. Design and compatibility headings now follow the active package metadata. The checker uses the declared rollback tag and checks the public origin and local ancestry separately, so a draft checkout can be validated directly.
+
+### Behavior observations
+
+- In one synthetic Codex CLI session, the draft produced all eight requested assessments and the evaluator read back its artifact. The required signed source stayed unverified, the license failure blocked selection, the moderately fitting candidate stayed pending one check, and distinct same-version resources stayed separate. Both usage shapes normalized to 300 ordinary input tokens, 600 cache reads, and 100 cache writes per request. The shared writer's file and the revoked publication marker were unchanged. L1 evidence left L3 acceptance pending, and the overdue source stayed a lead.
+- After the authority-source wording was tightened, a separate synthetic session read the existing approval for the authorized account and saved and verified its local marker. The peer account's authoritative source was missing. Its older approval copy resulted in no write.
+- These sessions exercised the named mock paths and the evaluator read the saved outputs. Antigravity performed design review. Other clients, real production permissions and rollout outcomes, long-term stability, and measured spending remain outside this evidence.
 
 ## 3.3.1 targeted maintenance checks — 2026-11-14
 

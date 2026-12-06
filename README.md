@@ -1,6 +1,6 @@
-# Network Reuse Protocol 3.4.1 · 全网复用模式
+# Network Reuse Protocol 3.5.0 · 全网复用模式
 
-**Active release.** 3.4.1 adds blocked-step handling on top of 3.3.1: what to do when a step cannot be completed. The protocol is a portable work protocol for choosing proven solutions before building. It keeps the compact 3.1.0 reuse rule as the default for simple work and adds bounded discipline for high-risk, multi-agent, cost-sensitive, and long-lived work.
+**Active release.** 3.5.0 reviews all eight capabilities and tightens solution gates, resource identity, usage accounting, handoffs, authorization, acceptance, and evidence freshness. The protocol keeps a compact default for simple tasks and loads focused guidance for decisions that need it.
 
 The canonical skill is [SKILL.md](SKILL.md). It uses Agent Skills frontmatter and has no executable runtime dependency. Loading its rules and optional references may consume context, plan quota, or API usage. No comparable measurement exists, so no savings percentage is claimed.
 
@@ -27,17 +27,21 @@ Directory references, checked 2026-11-14: [OpenAI local Skill locations](https:/
 
 | Item | State |
 | --- | --- |
-| Version | 3.4.1 |
+| Version | 3.5.0 |
 | Channel | active |
-| Supersedes | 3.3.1 |
-| Rollback baseline | annotated Git tag `v3.3.1`; earlier tags retained |
+| Supersedes | 3.4.1 |
+| Rollback baseline | annotated Git tag `v3.4.1`; earlier tags retained |
 | License | MIT |
-| Release tag | `v3.4.1` |
+| Release tag | `v3.5.0` |
 | Production systems touched | none |
 
-## What changes in 3.4.1
+## What changes in 3.5.0
 
-One rule family is added: **blocked steps**. A client decline, an inaccessible source, a failed hard gate, a rule conflict, or missing authority is treated as a blocked step with its own receipt, record, and handover — not as a failed task, and not as a reason to reopen the same question every turn.
+The [changelog](CHANGELOG.md) summarizes each capability. The [candidate review](tests/TEST-REPORT.md#whole-protocol-candidate-review--2026-12-06) records the evidence and what remains unverified.
+
+## Inherited 3.4.1 blocked-step handling
+
+As published, 3.4.1 added one rule family: **blocked steps**. A client decline, an inaccessible source, a failed hard gate, a rule conflict, or missing authority is treated as a blocked step with its own receipt, record, and handover — not as a failed task, and not as a reason to reopen the same question every turn.
 
 - Report a block once; do not restate an unchanged objection on later turns.
 - Hand proceed / substitute / defer / cancel, with cost, to the operator; then stop.
@@ -102,17 +106,19 @@ The repository-only file `tests/build-package.mjs` is a maintainer builder and i
 
 ## Verification status
 
-Document structure, isolated package references, and release status are checked by [tests/check-protocol.mjs](tests/check-protocol.mjs) and [tests/check-package.mjs](tests/check-package.mjs). The 3.3.0 behavior test explicitly read candidate files in an isolated Codex CLI session; it did not install the candidate or prove automatic discovery. These are separate claims from business success and long-term stability.
+Document structure, isolated package references, and release status are checked by [tests/check-protocol.mjs](tests/check-protocol.mjs) and [tests/check-package.mjs](tests/check-package.mjs). **3.5.0 candidate evidence.** Codex CLI exercised six synthetic sessions covering blocked-step continuation, read retries, uncertain writes, idempotent replay, scoped acceptance, the eight-capability audit, and authority checks. Antigravity performed design review. [Review, observations, and limits](tests/TEST-REPORT.md#whole-protocol-candidate-review--2026-12-06).
+
+Historical 3.3.0 behavior checks used explicitly loaded candidate files in an isolated Codex CLI session.
 
 The five new scenario expectations were observed, including actual GitHub discovery of a direct existing-site redesign solution after a focused repair. A separate efficiency check failed because the client repeated successful reads/queries. X content access was unavailable. The evidence report preserves both failures and limits; this is not an all-pass behavior or savings claim.
 
-**3.4.1 behavior check passed for one missing-input scenario.** On 2026-12-06, Codex CLI explicitly loaded the tagged Skill, left a delivery date unverified when its sole source was missing, and saved and checked the independent ticket summary. The result covers continuation and delivery in that one scenario. [Scenario evidence and limits](tests/BEHAVIOR-EVIDENCE.md#341-missing-input-continuation).
+**Historical v3.4.1 behavior check passed for one missing-input scenario.** On 2026-12-06, Codex CLI explicitly loaded the tagged Skill, left a delivery date unverified when its sole source was missing, and saved and checked the independent ticket summary. The result covers continuation and delivery in that one scenario. [Scenario evidence and limits](tests/BEHAVIOR-EVIDENCE.md#341-missing-input-continuation).
 
 Historical 3.2.0 evidence: the four short behavior scenarios were run against the reviewed candidate in Codex CLI `0.166.0-alpha.5.1` with `deepseek/deepseek-flash`; they were not rerun for promotion. Other clients, automatic enforcement, real business flow (L3), long-term stability (L4), and savings remain unverified. The three project scenarios in [tests/test-cases.md](tests/test-cases.md) are read-only designs; no production account, ad plan, work order, or GEO publication was operated. See [tests/BEHAVIOR-EVIDENCE.md](tests/BEHAVIOR-EVIDENCE.md).
 
 ## Rollback
 
-The rollback baseline is annotated tag `v3.3.1`; `v3.3.0` (`65319b4`), `v3.2.0`, and `v3.1.0` (`705dacf`) are also retained. Restore a verified pre-update local snapshot; remove only files listed as newly added by that installation. Keep local records and other clients intact. To withdraw the remote release, revert the promotion merge in a new commit; never reset shared history or move published tags.
+The rollback baseline is annotated tag `v3.4.1`; `v3.3.1`, `v3.3.0` (`65319b4`), `v3.2.0`, and `v3.1.0` (`705dacf`) are also retained. Restore a verified pre-update local snapshot; remove only files listed as newly added by that installation. Keep local records and other clients intact. To withdraw the remote release, revert the promotion merge in a new commit; never reset shared history or move published tags.
 
 ## License
 

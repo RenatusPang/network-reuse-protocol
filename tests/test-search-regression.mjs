@@ -8,7 +8,9 @@ import { spawnSync } from 'node:child_process';
 
 const source = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const fixture = mkdtempSync(join(tmpdir(), 'nrp-search-regression-'));
+const releaseVersion = readFileSync(join(source, 'SKILL.md'), 'utf8').match(/^\s+version: "([^"]+)"/m)[1];
 const cases = [
+  ['stale compatibility heading', 'COMPATIBILITY.md', '# Compatibility — Network Reuse Protocol ' + releaseVersion, '# Compatibility — Network Reuse Protocol 0.0.0'],
   ['named-source priority', 'references/global-search.md', 'actually query that source', 'optionally recall that source'],
   ['follow-up bound', 'references/global-search.md', 'at most one targeted follow-up', 'unlimited follow-ups'],
   ['evidence provenance', 'references/global-search.md', 'Search-result-only', 'Verified'],
@@ -33,7 +35,7 @@ try {
       cwd: fixture, encoding: 'utf8', timeout: 15000,
     });
     writeFileSync(path, original);
-    if (run.status !== 1 || !/FAIL .*search quality contract|FAIL .*release SKILL/.test(run.stdout || '')) {
+    if (run.status !== 1 || !/FAIL .*(search quality contract|release SKILL|release status is explicit)/.test(run.stdout || '')) {
       throw new Error(name + ' was not rejected: ' + run.status + '\n' + run.stdout + run.stderr);
     }
     passed++;
