@@ -63,6 +63,8 @@ Run this sequence in order:
 
 If the answer is "we might need it later", do not install. Record it as a candidate with a review date.
 
+Before treating an existing entry as interchangeable, confirm the effective path, account or client scope, and authorization. If two copies declare the same name and version, compare their source revision or content before replacing, deduplicating, or reusing either copy. Keep the supported scope and any customization in Notes. [Agent Skills specification](https://agentskills.io/specification)
+
 ## Install gate
 
 Before install or enable:

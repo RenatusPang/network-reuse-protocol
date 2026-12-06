@@ -1,10 +1,10 @@
-# Compatibility — Network Reuse Protocol 3.3.1
+# Compatibility — Network Reuse Protocol 3.4.1
 
-> **Active release.** 3.3.0 changes search policy only; the 3.2.0 mappings below are retained, not freshly re-researched. Standards are optional adapters. No standard, package, server, or runtime is required to use this protocol. Loading it still consumes context and may consume plan or API usage.
+> **Compatibility scope for 3.4.1.** The mappings below come from the 3.2.0 design and carry their original verification dates. Standards are optional adapters. No standard, package, server, or runtime is required to use this protocol. Loading it may consume context, plan quota, or API usage.
 
-## 3.3.0 compatibility delta
+## Release identity
 
-No new frontmatter keys, runtime dependencies, transport adapters, or client requirements. Release metadata is `version: "3.3.0"`, `release_status: "active"`, `active: "true"`; these are status markers, not load controls. Historical 3.2.0 decisions and validation evidence retain their original labels. The complete current Codex package is synchronized; other clients are not upgraded or newly validated.
+[SKILL.md](SKILL.md) defines the version and release status of the package. Verify the effective file and client scope at load time. If copies carry identical metadata, compare their canonical source or content before treating them as interchangeable.
 
 Actual candidate-client behavior is recorded separately in [tests/BEHAVIOR-EVIDENCE.md](tests/BEHAVIOR-EVIDENCE.md); other clients and universal rule compliance remain unverified.
 
@@ -148,7 +148,7 @@ The protocol itself has no platform requirement. A conforming implementation can
 - an orchestrator policy in an MCP or A2A system;
 - a checklist used by a human team.
 
-The only executable artifact in this release is the dependency-free Node test in [tests/check-protocol.mjs](tests/check-protocol.mjs). It is optional and is not part of the active protocol behavior.
+The Node scripts build a release package and run maintainer checks. The Markdown Skill has no executable dependency. [Quick start](README.md#quick-start)
 
 ## Installation is not compatibility
 

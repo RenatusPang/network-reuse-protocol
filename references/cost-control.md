@@ -74,6 +74,15 @@ Record quota and currency separately:
 - Do not call a quota unit a currency amount. Convert only with a published price and a date.
 - Keep the raw usage export or a hash of it; do not paste account identifiers.
 
+### Normalize usage before totaling
+
+Record the provider and API surface, the response or usage-period scope, and the raw field names. Identify which counters are subsets of a total and which are separate. Count disjoint billable categories once and use the model's documented rates. Keep cumulative totals and their component events separate.
+
+- OpenAI Responses reports cached input and supported cache-write counters within total `input_tokens`. Subtract those subsets to obtain ordinary input, then price each category once. [OpenAI prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching)
+- Claude Messages reports ordinary `input_tokens`, `cache_creation_input_tokens`, and `cache_read_input_tokens` separately. Add them for total input and price each at its applicable rate. [Claude prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
+
+If the usage surface or pricing is missing, retain the raw usage and mark the amount unverified.
+
 Savings formula:
 
     measured saving = baseline cost - actual cost

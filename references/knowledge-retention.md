@@ -116,7 +116,7 @@ Review triggers:
 - new standard;
 - project handoff.
 
-At review, choose: re-verify, update, supersede, or remove. Do not silently keep a stale entry.
+Check `review_by` and relevant changes when retrieving a record for a decision. Use an overdue or invalidated entry as a lead until the decisive facts are reverified. At review, choose re-verification, an update, supersession, or removal. Record the new verification date only after checking the evidence.
 
 ## Deduplication
 

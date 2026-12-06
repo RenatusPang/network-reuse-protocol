@@ -99,7 +99,8 @@ Use [../templates/validation-report.md](../templates/validation-report.md). Mini
 
 - task ID and scope;
 - environment and version;
-- claims by level;
+- agreed target acceptance level and required checks;
+- observed claims and missing evidence by level;
 - commands and results;
 - evidence links or hashes;
 - limitations and untested paths;
@@ -116,9 +117,11 @@ Use [../templates/validation-report.md](../templates/validation-report.md). Mini
 - Separate a regression from a pre-existing issue.
 - Do not call a draft "released" because its tests pass.
 
-## This draft's evidence
+Before marking the agreed scope accepted, verify every required check at its named level. Record partial results with their achieved level and keep the overall verdict pending when required checks remain unresolved.
 
-The 3.2.0 draft is expected to claim:
+## Historical 3.2.0 validation scope
+
+The 3.2.0 acceptance design called for the following evidence:
 
 - L1: structural, link, frontmatter, template, scenario, and diff checks.
 - L2: the test script runs from a clean Node process; it has no executable package dependency. Loading the protocol still consumes context and may consume plan or API usage.

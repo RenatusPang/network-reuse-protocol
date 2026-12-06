@@ -1,6 +1,6 @@
-# Design — Network Reuse Protocol 3.3.1
+# Design — Network Reuse Protocol 3.4.1
 
-> **Active 3.3.0 release.** The 3.2.0 design below is retained. The targeted delta is search quality in [references/global-search.md](references/global-search.md); see [CHANGELOG.md](CHANGELOG.md). Rollback baseline: `v3.2.0`.
+> **Design for the 3.4.1 release.** The architecture dates to 3.2.0. Search refinements and [blocked-step handling](references/blocked-and-unexecutable.md) are documented in the current references. See [CHANGELOG.md](CHANGELOG.md) for release history.
 
 ## Problem
 
@@ -135,9 +135,9 @@ Only one agent owns a transition at a time. A handoff is not complete until the 
 
 The 3.2.0 release has L1 evidence and limited, explicitly named L2 client-load evidence. It does not claim L3 or L4 because no production business workflow or long observation window was operated.
 
-## Backward compatibility with 3.1.0
+## Historical compatibility from 3.1.0 to 3.2.0
 
-- [SKILL.md](SKILL.md) is now 3.2.0, status active; [README.md](README.md), [CHANGELOG.md](CHANGELOG.md), and [LICENSE](LICENSE) are the matching release documents.
+- The `v3.2.0` tag preserves the package and matching release documents for that upgrade. [Tag](https://github.com/RenatusPang/network-reuse-protocol/tree/v3.2.0)
 - The complete 3.1.0 release is preserved by annotated Git tag `v3.1.0` at commit `705dacf`.
 - `metadata.version`, `metadata.release_status`, and `metadata.active` are informational fields, not a client-enforced load control. Confirm the target client's loaded path and version.
 - The 3.1.0 three steps remain the Quick path in 3.2.0.
@@ -175,7 +175,7 @@ The 3.2.0 release has L1 evidence and limited, explicitly named L2 client-load e
 4. Which standards deserve native adapters after 3.2.0, and which should stay optional?
 5. Does the inventory need a machine-readable schema, or is Markdown enough for the first release?
 
-## Release gates completed
+## Historical release gates for 3.2.0
 
 - All required files exist and every relative link resolves.
 - The released skill uses valid Agent Skills frontmatter and has no executable runtime dependency; loading may consume context or plan/API usage.

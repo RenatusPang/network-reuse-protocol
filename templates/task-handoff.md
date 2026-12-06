@@ -31,6 +31,7 @@
 - Why: <the decision-changing reason>
 - Alternatives still open: <none, or name the missing fact>
 - Rollback or exit: <path>
+- Shared write, when applicable: <current writer, exact write scope, starting revision or receipt, authoritative authorization source>
 
 ## 阻塞问题
 
@@ -58,7 +59,7 @@
 | 研究中 | 待执行 | decision is recorded |
 | 待执行 | 执行中 | execution owner starts |
 | 执行中 | 待验收 | artifact and evidence are ready |
-| 待验收 | 已完成 | acceptance passes |
+| 待验收 | 已完成 | required checks pass at the named acceptance level for this scope |
 | any | 阻塞 | named blocker prevents progress |
 | 阻塞 | 待领取 / 研究中 / 待执行 | blocker is resolved |
 
@@ -71,4 +72,5 @@ Only the owner changes the status. A status change includes evidence or a reason
 - [ ] Assumptions and unknowns are explicit.
 - [ ] No credentials or personal data.
 - [ ] The next action is singular.
-- [ ] The acceptance level is not inflated.
+- [ ] Required acceptance checks are verified for the named level and scope.
+- [ ] For shared writes, ownership and current state were confirmed before writing.

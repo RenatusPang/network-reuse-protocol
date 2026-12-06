@@ -1,4 +1,4 @@
-# Reuse Radar — Network Reuse Protocol 3.2.0
+# Reuse Radar — Network Reuse Protocol
 
 > **Active 3.3.0 guidance.** Starter radar for the protocol itself. Adopters should keep their own `.nrp/reuse-radar.md`; do not copy vendor facts without re-verification.
 
@@ -14,13 +14,13 @@ Each entry records a capability, the candidate, the decision, the evidence level
 | RAD-002 | Repository agent instructions | AGENTS.md | ADAPT | active | E1 official site | 2026-11-03 | 2027-05-03 | high |
 | RAD-003 | Tool and resource exposure | MCP 2026-07-28 | COMPOSE | active | E1 official spec | 2026-11-03 | 2027-01-03 | medium |
 | RAD-004 | Agent-to-agent tasks | A2A 1.0.0 | ADAPT | active | E1 official spec | 2026-11-03 | 2027-02-03 | medium |
-| RAD-005 | Provider-neutral model calls | Open Responses | — | WATCH | E1 official spec | 2026-11-03 | 2026-12-03 | low |
-| RAD-006 | Isolated code execution | OpenSandbox | — | WATCH | E1 repository + docs | 2026-11-03 | 2026-12-03 | low |
-| RAD-007 | Reproducible agent environments | OpenEnv RFC 002 | — | WATCH | E1 RFC in review | 2026-11-03 | 2026-12-03 | low |
+| RAD-005 | Provider-neutral model calls | Open Responses | — | stale | E1 official spec | 2026-11-03 | 2026-12-03 | low |
+| RAD-006 | Isolated code execution | OpenSandbox | — | stale | E1 repository + docs | 2026-11-03 | 2026-12-03 | low |
+| RAD-007 | Reproducible agent environments | OpenEnv RFC 002 | — | stale | E1 RFC in review | 2026-11-03 | 2026-12-03 | low |
 
 ## Notes
 
-**WATCH** is a review status, not a fifth decision. A dash means no adoption decision yet.
+**WATCH** is a review status, not a fifth decision. A dash means no adoption decision yet. On 2026-12-06, RAD-005 through RAD-007 reached `stale` after their review dates passed. Their historical source checks remain dated 2026-11-03.
 
 - **RAD-001**: Native frontmatter and directory layout; no executable runtime dependency. Loading still consumes context and may consume plan or API usage. Re-check field rules before promotion.
 - **RAD-002**: Use a short project gate, not a full protocol copy. Nested files may add stricter rules.
