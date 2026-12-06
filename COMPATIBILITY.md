@@ -1,6 +1,6 @@
-# Compatibility — Network Reuse Protocol 3.4.1
+# Compatibility — Network Reuse Protocol 3.5.0
 
-> **Compatibility scope for 3.4.1.** The mappings below come from the 3.2.0 design and carry their original verification dates. Standards are optional adapters. No standard, package, server, or runtime is required to use this protocol. Loading it may consume context, plan quota, or API usage.
+> **Compatibility scope for 3.5.0.** The mappings below come from the 3.2.0 design and carry their original verification dates. Standards are optional adapters. No standard, package, server, or runtime is required to use this protocol. Loading it may consume context, plan quota, or API usage.
 
 ## Release identity
 

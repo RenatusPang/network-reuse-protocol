@@ -2,6 +2,22 @@
 
 All notable changes to Network Reuse Protocol are recorded here. A changelog entry records the change; it does not by itself prove installation or business effect.
 
+## 3.5.0 — 2026-12-06
+
+Reviews all eight capabilities and promotes the improvements from [PR #2](https://github.com/RenatusPang/network-reuse-protocol/pull/2). Rollback baseline is `v3.4.1`.
+
+- Search keeps named-source priority, provenance labels, and bounded follow-up.
+- Selection applies hard gates to the proposed adaptation or build and keeps a promising choice pending when a targeted check can decide it.
+- Inventory checks the effective path, scope, and content before reusing or merging same-version copies.
+- Cost accounting uses each API surface's usage fields and counts disjoint billable categories once.
+- Multi-agent handoff records the current writer, write scope, and starting revision for shared writes.
+- Security checks the applicable authority source for delegated or resumed writes. Blocked-work handling verifies uncertain outcomes and permits replay under a documented valid idempotency guarantee.
+- Acceptance records the required checks and evidence by level. Independent deliverables get their own status while required overall acceptance remains pending.
+- Knowledge retention checks freshness at the point of reuse and treats overdue entries as leads.
+- Release checks now derive the active version and rollback tag from metadata and validate draft ancestry against the actual `main`.
+
+The candidate was exercised through six local Codex CLI simulations. Antigravity reviewed the design. See [verification and scope](tests/TEST-REPORT.md#whole-protocol-candidate-review--2026-12-06).
+
 ## 3.4.1 — 2026-11-22
 
 Adds blocked-step handling. Rollback baseline: `v3.3.1`.

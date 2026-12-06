@@ -5,16 +5,16 @@ license: MIT
 compatibility: Plain Markdown for Agent Skills, AGENTS.md, system prompts, and MCP or A2A orchestrators. No executable dependency; loading may consume context or plan/API usage.
 metadata:
   display_name: "Network Reuse Protocol · 全网复用模式"
-  version: "3.4.1"
+  version: "3.5.0"
   release_status: "active"
   active: "true"
-  supersedes: "3.3.1"
-  updated: "2026-11-22"
+  supersedes: "3.4.1"
+  updated: "2026-12-06"
 ---
 
-# Network Reuse Protocol 3.4.1 · 全网复用模式
+# Network Reuse Protocol 3.5.0 · 全网复用模式
 
-> Active release. Supersedes 3.3.1; rollback: Git tag `v3.3.1`.
+> Active release. Supersedes 3.4.1; rollback: Git tag `v3.4.1`.
 
 Metadata is informational, not a load control; confirm the loaded path and version.
 

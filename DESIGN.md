@@ -1,6 +1,6 @@
-# Design — Network Reuse Protocol 3.4.1
+# Design — Network Reuse Protocol 3.5.0
 
-> **Design for the 3.4.1 release.** The architecture dates to 3.2.0. Search refinements and [blocked-step handling](references/blocked-and-unexecutable.md) are documented in the current references. See [CHANGELOG.md](CHANGELOG.md) for release history.
+> **Design for the 3.5.0 release.** The architecture dates to 3.2.0. Search refinements and [blocked-step handling](references/blocked-and-unexecutable.md) are documented in the current references. See [CHANGELOG.md](CHANGELOG.md) for release history.
 
 ## Problem
 
