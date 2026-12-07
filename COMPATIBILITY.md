@@ -161,6 +161,22 @@ A client that can read Markdown can read the protocol. That does not prove:
 
 Those are L2/L3/L4 questions. Test them in the target environment when a compatibility claim matters.
 
+## Headless handoffs and verification
+
+Give the agent the minimum facts, the authorized source or artifact when needed, and a concrete acceptance condition. A self-contained read-only decision can go straight to a conclusion. If a required input is unavailable, use the existing [blocked-step receipt](references/blocked-and-unexecutable.md#receipt-for-a-blocked-step) and retain any independent output that can be verified.
+
+When checking client behavior, record the client version, invocation type, and three pieces of evidence separately.
+
+| Check | Evidence |
+| --- | --- |
+| Skill loaded | A successful read of the effective Skill path with verified version or content. Record whether the prompt named the skill. |
+| Rule applied | An observable decision or action tied to the rule's acceptance condition. |
+| Work delivered | A final result or saved artifact checked against what was requested. A verified blocker receipt can pass its reporting check while the affected work remains pending. |
+
+A zero exit code can accompany a denied tool call in a headless client. A timeout may leave verified partial work. Use the event trace and the expected output to decide what completed. Preserve evidence already verified even when the overall result remains pending. [Antigravity headless mode](https://antigravity.google/docs/cli/headless/) · [Validation](references/validation.md)
+
+See [test case X10](tests/test-cases.md#x10--distinguish-headless-loading-from-delivery) and its [recorded observations](tests/BEHAVIOR-EVIDENCE.md#350-headless-verification-observations--2026-12-07).
+
 ## Re-verification
 
 Standards change. Before a later release:

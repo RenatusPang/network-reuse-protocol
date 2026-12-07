@@ -1,3 +1,20 @@
+# Behavior and client-load evidence
+
+## 3.5.0 headless verification observations — 2026-12-07
+
+The reviewer replayed three retained background CLI traces from December 6 against [X10](test-cases.md#x10--distinguish-headless-loading-from-delivery). The original tasks asked for a Windows CSV validation plan without naming the Skill. Codex and Antigravity started fresh sessions in neutral workspaces.
+
+| Run | Skill loaded | Rule applied | Work delivered |
+| --- | --- | --- | --- |
+| Codex CLI with project fixture | The tool trace included the local Skill path and version 3.5.0 | Read decision guidance, evaluated the current script, and ran the synthetic sample | The final selection and acceptance checks were present and reviewed |
+| Antigravity CLI 1.5.25 with the same fixture | Unobserved | Unverified | Exit `0` accompanied a denied directory listing. The response contained an opening sentence, and delivery remained incomplete. |
+| Antigravity CLI 1.5.25 with inline evidence | The tool trace showed a completed read of the installed Skill, whose hash matched the release | Unverified | The three-minute deadline ended the run with exit `3` and no final selection. |
+| Antigravity CLI 1.5.25 with a self-contained handoff on December 7 | Unobserved | Unverified | The final local selection and two fixture acceptance checks passed review within the three-minute limit. |
+
+The December 7 prompt supplied the environment, existing script capabilities, constraints, and desired outputs in one message. It omitted the Skill name and used a fresh neutral workspace. The response selected the existing PowerShell 7.6 script, explained local execution, and covered quoted commas and invalid amounts. The evaluator checked the plan. CLI exit `0` accompanied a complete answer, and the trace included no Skill read. This run demonstrates delivery for the stated prompt.
+
+The replay covers the logged conditions above. Client-wide auto-activation, performance, and production use would need separate evidence.
+
 # Behavior and client-load evidence — 3.4.1
 
 ## 3.4.1 missing-input continuation
