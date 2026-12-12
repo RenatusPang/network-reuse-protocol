@@ -161,6 +161,32 @@ A client that can read Markdown can read the protocol. That does not prove:
 
 Those are L2/L3/L4 questions. Test them in the target environment when a compatibility claim matters.
 
+## Headless handoffs and verification
+
+Give the agent the minimum facts, the authorized source or artifact when needed, and a concrete acceptance condition. A self-contained read-only decision can go straight to a conclusion. If a required input is unavailable, use the existing [blocked-step receipt](references/blocked-and-unexecutable.md#receipt-for-a-blocked-step) and retain any independent output that can be verified.
+
+A client may omit descriptions when its skill list exceeds the available context. Where supported, an optional standing instruction can route tool choices, delivery acceptance and interrupted handoffs to the installed entry. Exclude routine rewrites and arithmetic. Respect task-specific limits and keep the real installation path local. Record the instruction as a separate condition from client discovery with descriptions alone.
+
+Example for an existing client instruction file, using the actual installed path in place of the placeholder:
+
+> Classify the task before choosing a shortcut. For tool selection, reuse versus rewrite, AI usage accounting, delivery acceptance, handoffs or blocked work, read `<installed entry>` once before deciding. Use only the relevant guidance. Keep the user’s evidence and permission limits. For an unavailable shell, use a permitted read-only reader on the same file if available. Skip routine writing, translation and simple arithmetic.
+
+Where the same technical failure is already established for this environment, start with the verified same-source reader. A change in client, permissions, source or data boundary requires a fresh choice. Never use another tool to overcome a refusal. For known independent inputs, group reads only when individual results are inspectable. Keep local routing instructions and private paths outside the distribution.
+
+Test the route against the same prompts before and after changes. Record attempted reads separately from completed reads. A quota error before inference leaves the test unevaluated.
+
+When checking client behavior, record the client version, invocation type, and three pieces of evidence separately.
+
+| Check | Evidence |
+| --- | --- |
+| Skill loaded | A successful read of the effective Skill path with verified version or content. Record whether the prompt named the skill. |
+| Rule applied | An observable decision or action tied to the rule's acceptance condition. |
+| Work delivered | A final result or saved artifact checked against what was requested. A verified blocker receipt can pass its reporting check while the affected work remains pending. |
+
+A zero exit code can accompany a denied tool call in a headless client. A timeout may leave verified partial work. Use the event trace and the expected output to decide what completed. Preserve evidence already verified even when the overall result remains pending. [Antigravity headless mode](https://antigravity.google/docs/cli/headless/) · [Validation](references/validation.md)
+
+See [test case X10](tests/test-cases.md#x10--distinguish-headless-loading-from-delivery) and its [recorded observations](tests/BEHAVIOR-EVIDENCE.md#350-headless-verification-observations--2026-12-07).
+
 ## Re-verification
 
 Standards change. Before a later release:

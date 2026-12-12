@@ -1,6 +1,6 @@
 # Global search
 
-> **Active 3.3.1 guidance.** Search is a means to a decision, not a deliverable.
+> Search is a means to a decision, not a deliverable.
 
 ## Search and read budget
 

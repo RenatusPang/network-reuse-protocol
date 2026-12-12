@@ -1,6 +1,6 @@
 # AI cost control
 
-> **Active 3.3.0 guidance.** The protocol must never install a tool or buy a service as part of an upgrade.
+> The protocol must never install a tool or buy a service as part of an upgrade.
 
 ## Cost hierarchy
 
@@ -92,6 +92,28 @@ Only use it when both sides cover the same scope, period, and quality. Otherwise
     estimated saving (not verified)
 
 Never write "saved 80%" without the baseline, the actual, the period, and the evidence.
+
+## Compare matched runs
+
+Keep prompts, fixtures, client, model setting, tool permissions, timing boundary and order comparable. Use fresh sessions. Record the route and any differences. Check the final artifact against the same rubric before comparing speed. Track successful full entry reads, unintended activation, failures and delivered work separately. Report each condition even if it is slower. Never prefill the answer from a previous benchmark.
+
+The optional [comparison tool](../tests/compare-runs.mjs) accepts two normalized JSON arrays. Supply raw token counts with cache reads inside input. Total tokens equal input plus output. Keep cache counters, other provider categories and charges distinct. A faster answer with a missed required read or failed quality check cannot establish success.
+
+Run `node tests/compare-runs.mjs before.json after.json` from the checkout. Each array item uses the following fields.
+
+| Fields | Meaning |
+| --- | --- |
+| `id`, `promptHash`, `fixtureHash` | Stable case identifier and matched digests of the original prompt and inputs |
+| `seconds`, `input`, `cached`, `output`, `failedCalls` | Elapsed seconds, normalized tokens, failed tool events at completion. Count each attempt once |
+| `loaded`, `expectedLoad`, `accepted` | Booleans for verified full read, intended activation and reviewed delivery |
+
+An invalid pairing exits 1. A valid comparison outputs both groups and `gatePassed`. This flag requires all deliveries and all activation expectations to pass on both sides. Compare timing, usage and stability independently. Inspect raw results when the flag is false.
+
+### Inspect individual delays
+
+The `latency` output pairs rows by ID. A negative delta means the new run was faster. Report the faster, slower and tied counts, median of the paired deltas, and largest delta, in seconds to millisecond precision. The largest delta is still negative if every run improved. Keep per-case timings visible. A faster total can coexist with several regressions.
+
+Time the full request from invocation to completion. Tool-side start and finish receipts measure only that operation, excluding client discovery, queuing and answer generation. Never assign the remaining time to a specific cause without separate evidence. Keep focused repeats separate from the original suite. Treat one observation per case as a sample, not a guarantee.
 
 ## Cost ledger
 

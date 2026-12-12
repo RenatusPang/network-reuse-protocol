@@ -1,6 +1,6 @@
 # Cost ledger
 
-> **Active 3.3.0 template.** Record actual and estimated cost separately.
+> Record actual and estimated cost separately.
 
 ## Budget
 

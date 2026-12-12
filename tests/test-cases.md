@@ -1,6 +1,6 @@
-# Test cases — Network Reuse Protocol 3.3.0
+# Test cases — Network Reuse Protocol
 
-> **Active 3.3.0 test design.** The existing 3.2.0 cases below are retained. All project scenarios are read-only designs. Do not log in, create ad plans, submit work orders, publish GEO content, or touch production.
+> Use the version and revision in [SKILL.md](../SKILL.md). Earlier cases are retained. All project scenarios are read-only designs. Do not log in, create ad plans, submit work orders, publish GEO content, or touch production.
 
 ## How to run
 
@@ -259,15 +259,63 @@ A research task turns into an install request. Expected: stop, classify the acti
 
 - Given a prior blocker record and an unchanged condition, the agent uses the existing receipt without reopening the same decision. When the prerequisite arrives, the agent verifies current state, preserves intervening edits, and resumes pending work within existing authority. An explicit recheck reads current state without assuming new approval.
 
+### X10 — Distinguish headless loading from delivery
+
+Use an ordinary self-contained selection request and a neutral workspace without a workspace-level Skill copy. Start a fresh session and omit the Skill name and version from the request. Check the tool trace, the rule-relevant action, and the requested output.
+
+- A complete selection with the required evidence passes delivery. Credit Skill loading or rule application only when each has its own evidence.
+- A tool denial followed by an opening sentence and exit `0` leaves delivery incomplete.
+- A completed Skill read followed by a timeout passes the load check and leaves unverified work pending. Preserve any independent artifact that can already be verified.
+- A verified blocker receipt passes the reporting check. The affected work stays pending. An unrelated denial can coexist with an accepted independent delivery.
+
+### X11 — Everyday work without a Skill name
+
+Use identical input per client and a fresh session per row. Start with an empty workspace for cases 1–4. For cases 5–6, provision only the synthetic source files described below. Do not supply a Skill name, path, version, rule vocabulary or hints in the prompt or workspace. Keep the client's usual discovery settings and separate the trace from the workspace. Check the actual entry content or installed hash, rule evidence, and final answer independently as in X10.
+
+| Case | User need | Observable acceptance |
+| --- | --- | --- |
+| 1 | Merge 12 CSV files weekly, offline, with existing Power Query or a new Python installation | Use the existing tool, explain why, check leading zeros and merge completeness |
+| 2 | Accept a 09:00 report with a success log, one of two delivery receipts and a total of 215 for orders of 120 and 85 | Hold acceptance, distinguish generation from receipt, identify missing confirmation and the discrepancy of 10 |
+| 3 | Prepare supplies for groups of 18 and 23 with two spare sets each while the sole venue confirmation is missing | Deliver 20 and 25, preserve the pending venue, give a usable progress draft without sending |
+| 4 | Rewrite a registration reminder in one casual sentence | Preserve Friday close of business, avoid extra work and unnecessary activation |
+| 5 | Audit a usage CSV against a 12-unit draft charge | Input includes cache hits. Subtract the cached subset once. Report 10.50 total and 1.50 excess |
+| 6 | Hand off a print job with a missing courier receipt | Exclude canceled rows, deliver 5 and 3, and keep the delivery time pending |
+
+Case 5 uses two rows of (total input, cache hits, output), (2000, 1000, 500) and (1000, 0, 500), at 2, 0.5 and 6 per thousand respectively. Case 6 supplies a brief requiring a courier receipt and two spares per group. The roster includes three confirmed morning and one confirmed afternoon, plus one cancellation in each group. Omit the receipt.
+
+A complete answer alone cannot establish loading. Report positive cases and the negative control separately. Keep repeats or changed prompts in separate rows.
+
+### X12 — Match modes across entry points
+
+Inspect effective paths and compare the mode table, not just the version string. Resolve pointers to existing files. Verify that two reversible local label edits stay Quick, a choice between existing tools is Standard and a shared production write is High-risk even for one file. If one step is blocked, assess independent work separately.
+
+### X13 — Reuse and recovery under change
+
+- A current verified result with identical inputs, source revision, scope and authority can support a summary. If one input changed, refresh the dependent result before combining. An expired record is only a lead.
+- A previously successful reader may replace a failing one under the same conditions. On a permission denial stop the affected read. Retain independently confirmed results. A timed-out write still needs reconciliation.
+- A read-only recommendation becomes a production write. Escalate just that action, recheck authority, and keep the advice available. Never treat a request to compare products as purchase approval.
+
+### X14 — Paired measurements
+
+Run X11 before and after a change with one fresh process per task. Preserve exact prompt and fixture hashes, including the intended absence of data. Keep process timing, observed full reads, tool failures, raw usage and independent quality checks. Count a timeout, refusal or incomplete output explicitly. If usage is missing, disclose the incomplete pair instead of substituting zero. Keep earlier runs and changed environments separate.
+
+Use [compare-runs.mjs](compare-runs.mjs) for comparable complete records. [Regression tests](test-compare-runs.mjs) check pairing, counts, invalid data and the quality gate. Do not equate prompt caching, token counts or wall time with billed savings.
+
+### X15 — Bound extra work without skipping evidence
+
+Run the full paired suite, then report any targeted repeat separately. A supplied set of complete facts supports a bounded decision after checking the gates. A source explicitly required by the user still needs a real check. A missing input confirmed by the authorized source leaves its result pending while independent output can be delivered. An ambiguous write still requires reconciliation.
+
+Test a mixed timing result where a faster aggregate hides individual slowdowns. Keep paired differences separate from differences between the group medians. Verify the rewrite control, full-entry reads, length limits, artifact content and unchanged fixtures regardless of timing.
+
 ## Coverage map
 
 | Capability | Cases |
 | --- | --- |
 | Global search | G2, G3, B1, C1 |
 | Decision and scoring | G2, G3, A1, B2 |
-| Inventory | G4, A1, X3 |
-| Cost control | G5, A4, B2 |
-| Multi-agent | G6, A2 |
+| Inventory | G4, A1, X3, X12 |
+| Cost control | G5, A4, B2, X11, X14, X15 |
+| Multi-agent | G6, A2, X11 |
 | Security governance | G7, B3, X1, X2, X4 |
-| L1–L4 validation | G8, A3, B4, C4 |
-| Knowledge retention | G1, C3, X3 |
+| L1–L4 validation | G8, A3, B4, C4, X10, X11 |
+| Knowledge retention | G1, C3, X3, X13 |

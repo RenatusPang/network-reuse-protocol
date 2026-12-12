@@ -1,6 +1,6 @@
 # References — load on demand
 
-> **Active 3.3.0 guidance.** These files are detail, not a required sequence. Load only what the task needs.
+> These files are detail, not a required sequence. Load only what the task needs.
 
 | File | Load when | Skip when |
 | --- | --- | --- |
@@ -14,7 +14,7 @@
 | [knowledge-retention.md](knowledge-retention.md) | A result is durable, reusable, or expensive to rediscover | The result is transient or already recorded |
 | [blocked-and-unexecutable.md](blocked-and-unexecutable.md) | A step cannot be completed: client decline, inaccessible source, failed gate, rule conflict, missing authority | Every step completed normally |
 
-The core body is [../SKILL.md](../SKILL.md). Templates are in [../templates/](../templates/README.md). Tests are in `../tests/`.
+The shared mode table, version and any review revision come from [../SKILL.md](../SKILL.md). Templates are in [../templates/](../templates/README.md). Tests are in `../tests/`.
 
 ## Why progressive disclosure
 

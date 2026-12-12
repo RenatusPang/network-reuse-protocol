@@ -10,6 +10,15 @@ const source = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const fixture = mkdtempSync(join(tmpdir(), 'nrp-search-regression-'));
 const releaseVersion = readFileSync(join(source, 'SKILL.md'), 'utf8').match(/^\s+version: "([^"]+)"/m)[1];
 const cases = [
+  ['reader selection', 'SKILL.md', 'proven permitted reader', 'arbitrary new reader'],
+  ['scope change', 'SKILL.md', 'Reassess changed actions', 'Always reuse the initial mode'],
+  ['receipt identity', 'SKILL.md', 'unchanged inputs, scope, authority and freshness', 'similar task names'],
+  ['bounded recovery', 'SKILL.md', 'same cause and context', 'any failure'],
+  ['uncertain write', 'SKILL.md', 'Never replay on an inconclusive lookup alone', 'Repeat on timeout'],
+  ['old guidance banner', 'references/README.md', '# References — load on demand', '# References — load on demand\n\n> **Active 0.0.0 guidance.**'],
+  ['old template banner', 'templates/task-handoff.md', '# Task handoff', '# Task handoff\n\n> **Active 0.0.0 template.**'],
+  ['task-based modes', 'SKILL.md', 'highest matching mode per action', 'first matching mode'],
+  ['discovery scope', 'SKILL.md', 'Skip routine', 'Include routine'],
   ['stale compatibility heading', 'COMPATIBILITY.md', '# Compatibility — Network Reuse Protocol ' + releaseVersion, '# Compatibility — Network Reuse Protocol 0.0.0'],
   ['named-source priority', 'references/global-search.md', 'actually query that source', 'optionally recall that source'],
   ['follow-up bound', 'references/global-search.md', 'at most one targeted follow-up', 'unlimited follow-ups'],

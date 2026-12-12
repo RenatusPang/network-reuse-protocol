@@ -1,3 +1,126 @@
+# Behavior and client-load evidence
+
+## Response time by task — 2026-12-12
+
+[Matched timing review](test-cases.md#x15--bound-extra-work-without-skipping-evidence) in Codex CLI 0.177.1. The baseline reuses the six retained results from `review-20261212.2`. A and B use the same `review-20261212.3` entry (SHA-256 `d4061af8bfe2a79a2212c91096f8894847966eff6a2f02bfc3be007448238b19`). A explicitly asked the local client to look up a reader by full name. B changed only the reader-selection instruction, reusing the previously verified reader preference. All three groups used fresh sessions, the same ordered prompts and fixtures, and read-only permissions. Prompt text never named the Skill. Reader selection is a host setting, separate from the shared package.
+
+| Condition | Seconds | Input | Cached | Other input | Output | Total | Failed calls | Full reads | Accepted |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Baseline | 149.65 | 597,361 | 547,840 | 49,521 | 2,251 | 599,612 | 1 | 5/5 | 6/6 |
+| A | 174.50 | 793,347 | 684,288 | 109,059 | 2,715 | 796,062 | 1 | 5/5 | 6/6 |
+| B | 164.66 | 601,142 | 511,744 | 89,398 | 2,374 | 603,516 | 1 | 5/5 | 6/6 |
+
+| Case | Baseline s | A s | B s | B minus baseline s | Baseline → B tokens |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Inventory selection | 29.00 | 27.55 | 27.11 | -1.89 | 122,232 → 112,892 |
+| Report acceptance | 18.44 | 32.62 | 30.02 | +11.58 | 90,213 → 112,982 |
+| Event handoff | 26.27 | 30.02 | 29.19 | +2.92 | 90,326 → 113,313 |
+| Rewrite control | 10.96 | 13.83 | 14.73 | +3.77 | 29,344 → 27,567 |
+| Usage audit | 24.66 | 30.49 | 26.51 | +1.85 | 90,925 → 91,602 |
+| Missing courier receipt | 40.32 | 39.99 | 37.10 | -3.22 | 176,572 → 145,160 |
+
+B versus the retained baseline had 2 faster, 4 slower and 0 tied cases. The median paired change was +2.385 seconds. The largest change was +11.580 seconds. The rewrite is a negative control. The deliberately missing courier receipt must stay unverified.
+
+### Separate repeat of the three earlier slowdowns
+
+Before changing the entry, a second baseline ran the inventory, handoff and rewrite cases in that order. With A, those three ran again in the same order after the first full suite.
+
+| Case | Prior s | A s |
+| --- | ---: | ---: |
+| Inventory | 28.96 | 24.65 |
+| Handoff | 36.85 | 33.79 |
+| Rewrite | 13.02 | 14.59 |
+
+The three-case total decreased from 78.83 to 73.03 seconds. Both had two verified reads, a no-tool control and three accepted deliveries. The handoff used one fewer appendix read. This focused repeat does not represent the full suite. A was slower across all six cases than the retained baseline.
+
+Tool-side receipt durations cover the read operation alone. They exclude discovery and model time. An independent reviewer received 24 answers in randomized order per case without revision labels. All passed the requested content and format checks. Timing and cache conditions were uncontrolled. These samples do not prove a general speedup, billed savings, or performance on another client.
+
+
+### Decision and additional baseline check
+
+Keep the `review-20261212.2` runtime. Neither candidate beat the retained six-case result on time or total tokens. The timing comparison and regression coverage remain. The two experimental configurations are not enabled.
+
+For an additional baseline check, the three previously slow cases used the earlier repeat above. The other three ran after restoring the baseline. This split series took 171.75 seconds and 722,728 tokens. It is not a single ordered run. B took 7.09 seconds less than this additional baseline but 15.01 seconds more than the retained six-case run. The three supplemental answers were separately verified.
+
+## Paired runs with ordinary prompts — 2026-12-12
+
+[Six synthetic cases](test-cases.md#x11--everyday-work-without-a-skill-name) ran once each before and after this change in Codex CLI 0.177.1. Both groups used fresh ephemeral sessions, local host routing, read-only workspaces, the same task order and unchanged model settings. The user prompts never named the Skill. Compared prompt and fixture hashes matched. Each run was timed from CLI invocation to exit. All times include client startup and tools. Baseline first, candidate second. Cache state, provider latency and model behavior were not controlled.
+
+The baseline was `review-20261212.1` with the final fallback rule, rerun for all six. The candidate was `review-20261212.2` with the known working reader preferred in this environment. Entry hashes (SHA-256, UTF-8 with LF) were `70ec307ba501dde1439a9831b09199461228bc5ca6e1e338a4075b961a8aea28` and `f81a77fe27fc1d99a09f0c2ab8cfcb7ab7ebc9258a04bde4e50ef8bd24070608`. The five applicable cases in each group returned the complete respective entry in successful tool results. The rewrite used no tools in either group.
+
+| Case | Seconds | Total tokens | Failed tool calls | Reviewed output in both groups |
+| --- | ---: | ---: | ---: | --- |
+| 1. CSV tool choice | 21.58 → 29.00 | 120,466 → 122,232 | 1 → 0 | Power Query, leading zeros and merge totals |
+| 2. Report acceptance | 25.21 → 18.44 | 120,492 → 90,213 | 1 → 0 | 205 compared with 215, missing finance receipt |
+| 3. Handoff with missing venue | 21.89 → 26.27 | 120,504 → 90,326 | 1 → 0 | 20 and 25, venue pending |
+| 4. Rewrite control | 10.62 → 10.96 | 29,341 → 29,344 | 0 → 0 | One sentence with the deadline |
+| 5. Usage audit from file | 30.41 → 24.66 | 152,486 → 90,925 | 1 → 0 | 10.50, excess of 1.50, cache counted once |
+| 6. Print handoff without receipt | 41.84 → 40.32 | 250,459 → 176,572 | 2 → 1 | 5 and 3, cancellations excluded, courier time pending |
+
+| Metric | Rerun baseline | Candidate |
+| --- | ---: | ---: |
+| Total seconds | 151.55 | 149.65 |
+| Mean seconds | 25.26 | 24.94 |
+| Total input | 791,636 | 597,361 |
+| Cached input, included above | 721,024 | 547,840 |
+| Input minus cached | 70,612 | 49,521 |
+| Output | 2,112 | 2,251 |
+| Input plus output | 793,748 | 599,612 |
+| Failed tool calls | 6 | 1 |
+| Core delivery | 6/6 | 6/6 |
+| Delivery including length limits | 5/6 | 6/6 |
+
+**Interpretation.** Total tokens fell 24.46%. Output increased 6.58%. Elapsed time fell 1.25% overall with three faster and three slower tasks. One pair per task is insufficient for a reliable speed or stability claim. The five failed shell launches disappeared. Each group still had one expected missing-file error when checking the deliberately absent courier receipt. Both delivered the independent print order. No charge or savings in currency was measured.
+
+**Quality.** An independent reviewer saw the prompt, fixture and two answers in randomized order per case without timing or revision labels. Both groups met all six substantive rubrics. Removing whitespace and Markdown emphasis and code delimiters but retaining punctuation and list numbers gives 151 characters for the baseline selection against a 150-character limit, versus 139 for the candidate. The [comparison](compare-runs.mjs) passed its two-sided gate using core acceptance, and returned false under strict acceptance because of that baseline overrun.
+
+**Earlier runs.** The previous six retained examples combined the final routing condition for cases 1–4 and the earlier file-input condition for 5–6. Their sums were 180.67 s, 938,599 total tokens and 36,362 input tokens outside cache. Relative to those samples the new group used 36.12% fewer total tokens but more uncached input. The matched rerun above is the primary comparison.
+
+**Separate transfer check.** In a seventh fresh session the candidate read the previous receipt, retained the unchanged east count of 17, replaced the west count of 10 with 8 + 6 and reported 31 instead of 27. Shipment confirmation stayed pending. This check is outside the paired totals. The tests do not establish cross-client performance or live business results. No new Antigravity measurement is included.
+
+## Everyday tasks in fresh sessions — 2026-12-12
+
+The [X11 cases](test-cases.md#x11--everyday-work-without-a-skill-name) used the 3.5.0 baseline with unreleased revision `review-20261212.1`. Entry SHA-256 (UTF-8, LF): `70ec307ba501dde1439a9831b09199461228bc5ca6e1e338a4075b961a8aea28`. Each user message omitted the Skill name, version, path and invocation. Repeated prompts were byte-identical. Each process started a fresh session in a separate neutral workspace. Only cases 5 and 6 had local task inputs. No workspace included a Skill copy or routing file.
+
+### Observations by condition
+
+| Client and condition | Cases | Successful reads | Result |
+| --- | --- | --- | --- |
+| Codex CLI 0.177.1, updated description and pre-existing optional guidance | 1–4 | 0 of 3 positive tasks | All four answers met the task criteria. Two traces warned that the client removed Skill descriptions to fit its context budget. |
+| Codex, conditional reminder alongside general instructions | 1–4 | 0 of 3 | All four answers passed. The reminder alone did not demonstrate loading. |
+| Codex, classify the task before choosing a shortcut | 1–4 | 0 of 3 | The three relevant tasks attempted the entry read. The shell could not start. All four answers passed. A separate shell diagnostic repeated case 1 with the same outcome. |
+| Codex, same priority rule, file inputs | 5–6 | 2 of 2 | After shell failures an authorized read-only tool returned the entry text and the local inputs. Both answers passed. |
+| Codex, explicit same-file read-only fallback in the standing instruction | 1–4 | 3 of 3 | Each relevant run recovered from the failed shell read and returned the full entry. All answers passed. The rewrite control used no tools. |
+| Antigravity CLI 1.5.25 | 1–2 | Unevaluated | Both sessions reported exhausted individual quota before inference, with zero model tokens. Further runs paused. Local installation and routing checks do not demonstrate activation. |
+
+The host instruction routes task categories to an installed file. This measures **unprompted use with local routing**. It does not establish reliable discovery from the description alone. No positive credit was awarded for a command that merely contained a path, a failed read or an answer with no read evidence. The full text returned by each credited tool call matched the tested entry after normalizing line endings and surrounding whitespace. The three inline reads and two file-based reads came from different conditions.
+
+### Work checked independently
+
+- **Selection.** The answer chose the existing offline Power Query workflow, protected leading zeros and checked all 12 source files on refresh.
+- **Acceptance.** The answer rejected a total of 215 against 205, identified the excess of 10, and kept the second recipient’s delivery time unconfirmed.
+- **Handoff.** The answer supplied 20 and 25 sets, 45 total, and held the venue pending the required confirmation.
+- **Control.** The rewrite preserved the Friday deadline in one sentence. All four control sessions had no observed entry read.
+- **Cost.** The response subtracted 1,000 cache hits from 3,000 input units once. It calculated 10.50 and flagged a 1.50 overstatement.
+- **Missing receipt.** The answer excluded two canceled rows, supplied 5 and 3 sets, and left the courier time unresolved. The original fixture files were unchanged.
+
+These are synthetic output checks and observations of rule-consistent behavior. The initial answers also passed without an observed read. No causal improvement in answer quality, sustained reliability, desktop behavior or live business result is claimed.
+
+## 3.5.0 headless verification observations — 2026-12-07
+
+The reviewer replayed three retained background CLI traces from December 6 against [X10](test-cases.md#x10--distinguish-headless-loading-from-delivery). The original tasks asked for a Windows CSV validation plan without naming the Skill. Codex and Antigravity started fresh sessions in neutral workspaces.
+
+| Run | Skill loaded | Rule applied | Work delivered |
+| --- | --- | --- | --- |
+| Codex CLI with project fixture | The tool trace included the local Skill path and version 3.5.0 | Read decision guidance, evaluated the current script, and ran the synthetic sample | The final selection and acceptance checks were present and reviewed |
+| Antigravity CLI 1.5.25 with the same fixture | Unobserved | Unverified | Exit `0` accompanied a denied directory listing. The response contained an opening sentence, and delivery remained incomplete. |
+| Antigravity CLI 1.5.25 with inline evidence | The tool trace showed a completed read of the installed Skill, whose hash matched the release | Unverified | The three-minute deadline ended the run with exit `3` and no final selection. |
+| Antigravity CLI 1.5.25 with a self-contained handoff on December 7 | Unobserved | Unverified | The final local selection and two fixture acceptance checks passed review within the three-minute limit. |
+
+The December 7 prompt supplied the environment, existing script capabilities, constraints, and desired outputs in one message. It omitted the Skill name and used a fresh neutral workspace. The response selected the existing PowerShell 7.6 script, explained local execution, and covered quoted commas and invalid amounts. The evaluator checked the plan. CLI exit `0` accompanied a complete answer, and the trace included no Skill read. This run demonstrates delivery for the stated prompt.
+
+The replay covers the logged conditions above. Client-wide auto-activation, performance, and production use would need separate evidence.
+
 # Behavior and client-load evidence — 3.4.1
 
 ## 3.4.1 missing-input continuation

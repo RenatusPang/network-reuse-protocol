@@ -1,6 +1,8 @@
 # Validation report
 
-> **Active 3.3.0 template.** Report each level separately.
+For [background runs](../COMPATIBILITY.md#headless-handoffs-and-verification) only, record client and revision, prompt type, observed load, rule evidence and verified output separately.
+
+> Report each level separately.
 
 ## Scope
 

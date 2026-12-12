@@ -1,6 +1,6 @@
 # Validation and acceptance
 
-> **Active 3.3.0 guidance.** A passing script is not a successful business outcome.
+> A passing script is not a successful business outcome.
 
 ## Four levels
 
@@ -118,6 +118,8 @@ Use [../templates/validation-report.md](../templates/validation-report.md). Mini
 - Do not call a draft "released" because its tests pass.
 
 Before marking the agreed scope accepted, verify every required check at its named level. Record partial results with their achieved level and keep the overall verdict pending when required checks remain unresolved.
+
+For [headless checks](../COMPATIBILITY.md#headless-handoffs-and-verification), verify the requested output independently of tool status. A missing trace leaves loading unobserved.
 
 ## Historical 3.2.0 validation scope
 

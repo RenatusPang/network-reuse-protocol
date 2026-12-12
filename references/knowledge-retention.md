@@ -1,6 +1,6 @@
 # Knowledge retention
 
-> **Active 3.3.0 guidance.** Save what will be reused. Do not turn the repository into a transcript dump.
+> Save what will be reused. Do not turn the repository into a transcript dump.
 
 ## Runtime layout
 
@@ -117,6 +117,12 @@ Review triggers:
 - project handoff.
 
 Check `review_by` and relevant changes when retrieving a record for a decision. Use an overdue or invalidated entry as a lead until the decisive facts are reverified. At review, choose re-verification, an update, supersession, or removal. Record the new verification date only after checking the evidence.
+
+## Reuse a verified result
+
+Use the project’s existing record. Match the requested outcome and acceptance level, source revision or input digest, relevant environment, scope, authority and freshness. Preserve the evidence pointer. If any of those differ or are unknown, check the affected assertion and its dependents. Honor explicit requests for a fresh check. A past success cannot establish a current account state or authorize a new write.
+
+For example, changed formatting does not invalidate checked source totals. A changed source row invalidates the affected totals and derived summaries. Recheck the final combined output in both cases.
 
 ## Deduplication
 

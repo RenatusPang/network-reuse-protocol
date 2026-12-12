@@ -2,6 +2,30 @@
 
 All notable changes to Network Reuse Protocol are recorded here. A changelog entry records the change; it does not by itself prove installation or business effect.
 
+## Unreleased
+
+### Response-time review
+
+- Record two timing experiments with the original six prompts and a separate repeat. Retain the preceding runtime rules because the changes did not show a consistent advantage.
+- Report the direction and size of paired time changes alongside totals. Keep the original quality and loading gates.
+
+### Measured workflow revision
+
+- Prefer a proven, authorized reader for the same environment and combine independent known inputs when each result remains visible.
+- Shorten the entry body. Defer detailed evidence, validation and collaboration guidance to relevant tasks.
+- Reassess affected actions when risk, scope or evidence changes. Keep any unmet gates in force.
+- Reuse verified receipts against matching inputs, authority, scope and freshness. Recheck affected dependencies.
+- Match recurring failures by cause and context. Verify any reused remedy and retire stale preferences.
+- Add a paired-run comparison and regression suite for elapsed time, usage, tool outcomes, activation and reviewed delivery.
+
+### Task modes and package integrity
+
+- Use one mode table across clients. Decide per action by consequence, independent of file count.
+- Build from an explicit distribution list. Reject missing, extra or linked package entries.
+- Describe common tasks in Chinese and English. Test implicit selection, observable actions and delivery separately, including a negative control.
+- Read version and revision from the entry point. Remove stale active labels from supporting guides and templates. Check actual pointer targets when installing.
+- Compare the annotated rollback tag with its reviewed full commit as well as upstream and main history.
+
 ## 3.5.0 — 2026-12-06
 
 Reviews all eight capabilities and promotes the improvements from [PR #2](https://github.com/RenatusPang/network-reuse-protocol/pull/2). Rollback baseline is `v3.4.1`.
