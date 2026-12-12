@@ -1,5 +1,11 @@
 # Network Reuse Protocol test report
 
+## Paired performance review — 2026-12-12
+
+The [measured results](BEHAVIOR-EVIDENCE.md#paired-runs-with-ordinary-prompts--2026-12-12) cover six fresh sessions per revision plus a separate changed-input handoff. Elapsed time and token counters are specific to those runs. The optional [comparison regression](test-compare-runs.mjs) checks invalid pairs, cache accounting, quality loss, missed reads and unintended activation independently of the observed model outputs.
+
+The entry body decreased from 5,037 to 3,152 UTF-8 bytes under the structural check. An isolated distribution contains the comparison script and regression as two explicitly listed files. A successful build does not establish activation.
+
 ## Maintenance review — 2026-12-12
 
 The [client observations](BEHAVIOR-EVIDENCE.md#everyday-tasks-in-fresh-sessions--2026-12-12) distinguish automatic reads under local routing from correct answers without a read. No new release has been published for this revision.

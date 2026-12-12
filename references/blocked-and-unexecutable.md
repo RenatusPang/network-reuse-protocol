@@ -2,6 +2,12 @@
 
 > Load when an authorized step fails, cannot start, or returns an uncertain outcome.
 
+## Select a reader and recover from repeated failures
+
+Choose a reader already verified for the same client, environment, data boundary and source. Group independent, explicitly identified inputs when the tool reports a result per file. Keep missing items separate. Avoid scanning a directory to rediscover known paths. A permission denial never authorizes another route.
+
+For a recurring technical failure, compare the error, current environment and operation with the previous receipt. Reuse the smallest proven remedy only on a match. Check the result against the original requirement. Retire that preference when the environment changes or the remedy fails. Record a reusable correction in the existing project record only when it will help future work. Do not generalize a local problem to all clients. Never treat a read recovery as authority to retry a write.
+
 ## Diagnose the condition
 
 | Condition | Action |

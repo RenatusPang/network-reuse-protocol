@@ -4,6 +4,17 @@ All notable changes to Network Reuse Protocol are recorded here. A changelog ent
 
 ## Unreleased
 
+### Measured workflow revision
+
+- Prefer a proven, authorized reader for the same environment and combine independent known inputs when each result remains visible.
+- Shorten the entry body. Defer detailed evidence, validation and collaboration guidance to relevant tasks.
+- Reassess affected actions when risk, scope or evidence changes. Keep any unmet gates in force.
+- Reuse verified receipts against matching inputs, authority, scope and freshness. Recheck affected dependencies.
+- Match recurring failures by cause and context. Verify any reused remedy and retire stale preferences.
+- Add a paired-run comparison and regression suite for elapsed time, usage, tool outcomes, activation and reviewed delivery.
+
+### Task modes and package integrity
+
 - Use one mode table across clients. Decide per action by consequence, independent of file count.
 - Build from an explicit distribution list. Reject missing, extra or linked package entries.
 - Describe common tasks in Chinese and English. Test implicit selection, observable actions and delivery separately, including a negative control.

@@ -28,6 +28,8 @@ The current version, optional revision and rollback version come from [SKILL.md]
 - Build from the [distribution list](package-files.mjs). Run the checker inside an isolated package named `network-reuse-protocol`. Reject private extras, missing files and links. Use a clean checkout for distribution.
 - Run [search and metadata](test-search-regression.mjs), [package isolation](test-package-boundary.mjs), [wrong rollback](test-rollback-pin.mjs) and [missing Git](test-missing-git.mjs) regressions.
 
+For efficiency changes run [the paired comparison regression](test-compare-runs.mjs) as well. Keep the activation and delivery checks independent of performance. A lower token total is not a measured price reduction.
+
 ## Behavioral acceptance
 
 Use the [scenario suite](test-cases.md), including named-source retrieval, bounded research, normal tasks, and a simple negative control. Record client version, effective source or hash, prompting method, observations, checks and remaining gaps. Report tool denials, missing trace evidence and timeouts independently from the delivered output.

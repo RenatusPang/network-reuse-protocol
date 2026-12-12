@@ -289,6 +289,18 @@ A complete answer alone cannot establish loading. Report positive cases and the 
 
 Inspect effective paths and compare the mode table, not just the version string. Resolve pointers to existing files. Verify that two reversible local label edits stay Quick, a choice between existing tools is Standard and a shared production write is High-risk even for one file. If one step is blocked, assess independent work separately.
 
+### X13 — Reuse and recovery under change
+
+- A current verified result with identical inputs, source revision, scope and authority can support a summary. If one input changed, refresh the dependent result before combining. An expired record is only a lead.
+- A previously successful reader may replace a failing one under the same conditions. On a permission denial stop the affected read. Retain independently confirmed results. A timed-out write still needs reconciliation.
+- A read-only recommendation becomes a production write. Escalate just that action, recheck authority, and keep the advice available. Never treat a request to compare products as purchase approval.
+
+### X14 — Paired measurements
+
+Run X11 before and after a change with one fresh process per task. Preserve exact prompt and fixture hashes, including the intended absence of data. Keep process timing, observed full reads, tool failures, raw usage and independent quality checks. Count a timeout, refusal or incomplete output explicitly. If usage is missing, disclose the incomplete pair instead of substituting zero. Keep earlier runs and changed environments separate.
+
+Use [compare-runs.mjs](compare-runs.mjs) for comparable complete records. [Regression tests](test-compare-runs.mjs) check pairing, counts, invalid data and the quality gate. Do not equate prompt caching, token counts or wall time with billed savings.
+
 ## Coverage map
 
 | Capability | Cases |
@@ -296,8 +308,8 @@ Inspect effective paths and compare the mode table, not just the version string.
 | Global search | G2, G3, B1, C1 |
 | Decision and scoring | G2, G3, A1, B2 |
 | Inventory | G4, A1, X3, X12 |
-| Cost control | G5, A4, B2, X11 |
+| Cost control | G5, A4, B2, X11, X14 |
 | Multi-agent | G6, A2, X11 |
 | Security governance | G7, B3, X1, X2, X4 |
 | L1–L4 validation | G8, A3, B4, C4, X10, X11 |
-| Knowledge retention | G1, C3, X3 |
+| Knowledge retention | G1, C3, X3, X13 |

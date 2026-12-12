@@ -171,6 +171,8 @@ Example for an existing client instruction file, using the actual installed path
 
 > Classify the task before choosing a shortcut. For tool selection, reuse versus rewrite, AI usage accounting, delivery acceptance, handoffs or blocked work, read `<installed entry>` once before deciding. Use only the relevant guidance. Keep the user’s evidence and permission limits. For an unavailable shell, use a permitted read-only reader on the same file if available. Skip routine writing, translation and simple arithmetic.
 
+Where the same technical failure is already established for this environment, start with the verified same-source reader. A change in client, permissions, source or data boundary requires a fresh choice. Never use another tool to overcome a refusal. For known independent inputs, group reads only when individual results are inspectable. Keep local routing instructions and private paths outside the distribution.
+
 Test the route against the same prompts before and after changes. Record attempted reads separately from completed reads. A quota error before inference leaves the test unevaluated.
 
 When checking client behavior, record the client version, invocation type, and three pieces of evidence separately.

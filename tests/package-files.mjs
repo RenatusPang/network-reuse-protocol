@@ -37,6 +37,8 @@ export const packageFiles = [
   'tests/package-files.mjs',
   'tests/test-package-boundary.mjs',
   'tests/test-rollback-pin.mjs',
+  'tests/compare-runs.mjs',
+  'tests/test-compare-runs.mjs',
   'tests/test-cases.md',
   'tests/acceptance-criteria.md',
   'tests/test-missing-git.mjs',

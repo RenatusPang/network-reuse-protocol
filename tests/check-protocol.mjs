@@ -195,6 +195,11 @@ check('release status is explicit; historical records stay historical', () => {
   }
   assert(entry.includes('highest matching mode per action') && entry.includes('File count alone never escalates risk'),
     'missing mode precedence');
+  for (const rule of ['proven permitted reader', 'Batch known independent reads',
+    'Reassess changed actions', 'unchanged inputs, scope, authority and freshness',
+    'same cause and context', 'Never replay on an inconclusive lookup alone']) {
+    assert(entry.includes(rule), 'missing reuse or recovery rule: ' + rule);
+  }
   const modes = entry.match(/^\| (?:Quick|Standard|High-risk) \| .*$/gm) ?? [];
   assert(modes.length === 3 && modes[0].startsWith('| Quick |') && modes[1].startsWith('| Standard |') &&
     modes[2].startsWith('| High-risk |') && modes[2].includes('production') &&
@@ -317,7 +322,7 @@ check('test case count and global IDs are present', () => {
   const ids = text.match(/^### [A-Z][0-9]+/gm) || [];
   assert(ids.length >= 20, 'only ' + ids.length + ' cases');
   assert(ids.some((x) => x.includes('G1')) && ids.some((x) => x.includes('X4')), 'missing case range');
-  for (const id of ['X10', 'X11', 'X12']) assert(ids.includes('### ' + id), 'missing case ' + id);
+  for (const id of ['X10', 'X11', 'X12', 'X13', 'X14']) assert(ids.includes('### ' + id), 'missing case ' + id);
   return ids.length + ' cases';
 });
 

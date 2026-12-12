@@ -8,6 +8,8 @@ The canonical skill is [SKILL.md](SKILL.md). It uses Agent Skills frontmatter an
 
 Check [SKILL.md](SKILL.md) for the published baseline and the optional review revision. This checkout includes changes beyond the published tag. Compare the effective entry files across clients, including the mode table and any revision. Preserve local records and scoped extensions outside the shared table. A pointer counts only after its target is read.
 
+The [six paired examples](tests/BEHAVIOR-EVIDENCE.md#paired-runs-with-ordinary-prompts--2026-12-12) report actual timing, token counters, failed calls and delivery limits. To compare revisions, keep the same [cases](tests/test-cases.md#x14--paired-measurements) and check [measured usage](references/cost-control.md#compare-matched-runs) alongside delivery. The optional comparison tool needs only Node.js and two normalized JSON files. The Skill itself remains Markdown.
+
 To test discovery, run [the same ordinary tasks](tests/test-cases.md#x11--everyday-work-without-a-skill-name) in fresh sessions and check [the evidence](COMPATIBILITY.md#headless-handoffs-and-verification). Keep a simple editing task as a negative control.
 
 For distribution build from a reviewed checkout with `node tests/build-package.mjs <empty-parent>`. Only [listed files](tests/package-files.mjs) belong in the package. Validate that clean distribution before adding local extensions. The manifest controls paths. Review the contents of listed files separately and never distribute a customized installation.

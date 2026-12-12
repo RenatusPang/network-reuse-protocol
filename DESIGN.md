@@ -80,6 +80,10 @@ The protocol never creates this tree automatically. A project may use another lo
 
 Use [the entry point](SKILL.md#pick-the-smallest-mode) for the shared rules across clients. Choose the highest applicable mode for each action. Editing two local labels stays Quick. Choosing between two existing tools is Standard even with zero edits. A single production write is High-risk. Reviewing a proposed change does not grant authority to execute it.
 
+### Reassess only the affected action
+
+Choose the mode before work starts. If a comparison uncovers missing evidence, verify the decisive fact. If a recommendation turns into a production change, switch that step to High-risk and check authority before writing. A verified answer can take the Quick path when only a summary is requested. A lower mode never removes an outstanding gate or changes the original acceptance target.
+
 ### Quick
 
 Use for a known fact, a reversible local edit, or a task already answered by the project. Check the shelf and act. Do not create a search log, inventory, score, or ledger. A one-line receipt is enough.

@@ -1,5 +1,41 @@
 # Behavior and client-load evidence
 
+## Paired runs with ordinary prompts — 2026-12-12
+
+[Six synthetic cases](test-cases.md#x11--everyday-work-without-a-skill-name) ran once each before and after this change in Codex CLI 0.177.1. Both groups used fresh ephemeral sessions, local host routing, read-only workspaces, the same task order and unchanged model settings. The user prompts never named the Skill. Compared prompt and fixture hashes matched. Each run was timed from CLI invocation to exit. All times include client startup and tools. Baseline first, candidate second. Cache state, provider latency and model behavior were not controlled.
+
+The baseline was `review-20261212.1` with the final fallback rule, rerun for all six. The candidate was `review-20261212.2` with the known working reader preferred in this environment. Entry hashes (SHA-256, UTF-8 with LF) were `70ec307ba501dde1439a9831b09199461228bc5ca6e1e338a4075b961a8aea28` and `f81a77fe27fc1d99a09f0c2ab8cfcb7ab7ebc9258a04bde4e50ef8bd24070608`. The five applicable cases in each group returned the complete respective entry in successful tool results. The rewrite used no tools in either group.
+
+| Case | Seconds | Total tokens | Failed tool calls | Reviewed output in both groups |
+| --- | ---: | ---: | ---: | --- |
+| 1. CSV tool choice | 21.58 → 29.00 | 120,466 → 122,232 | 1 → 0 | Power Query, leading zeros and merge totals |
+| 2. Report acceptance | 25.21 → 18.44 | 120,492 → 90,213 | 1 → 0 | 205 compared with 215, missing finance receipt |
+| 3. Handoff with missing venue | 21.89 → 26.27 | 120,504 → 90,326 | 1 → 0 | 20 and 25, venue pending |
+| 4. Rewrite control | 10.62 → 10.96 | 29,341 → 29,344 | 0 → 0 | One sentence with the deadline |
+| 5. Usage audit from file | 30.41 → 24.66 | 152,486 → 90,925 | 1 → 0 | 10.50, excess of 1.50, cache counted once |
+| 6. Print handoff without receipt | 41.84 → 40.32 | 250,459 → 176,572 | 2 → 1 | 5 and 3, cancellations excluded, courier time pending |
+
+| Metric | Rerun baseline | Candidate |
+| --- | ---: | ---: |
+| Total seconds | 151.55 | 149.65 |
+| Mean seconds | 25.26 | 24.94 |
+| Total input | 791,636 | 597,361 |
+| Cached input, included above | 721,024 | 547,840 |
+| Input minus cached | 70,612 | 49,521 |
+| Output | 2,112 | 2,251 |
+| Input plus output | 793,748 | 599,612 |
+| Failed tool calls | 6 | 1 |
+| Core delivery | 6/6 | 6/6 |
+| Delivery including length limits | 5/6 | 6/6 |
+
+**Interpretation.** Total tokens fell 24.46%. Output increased 6.58%. Elapsed time fell 1.25% overall with three faster and three slower tasks. One pair per task is insufficient for a reliable speed or stability claim. The five failed shell launches disappeared. Each group still had one expected missing-file error when checking the deliberately absent courier receipt. Both delivered the independent print order. No charge or savings in currency was measured.
+
+**Quality.** An independent reviewer saw the prompt, fixture and two answers in randomized order per case without timing or revision labels. Both groups met all six substantive rubrics. Removing whitespace and Markdown emphasis and code delimiters but retaining punctuation and list numbers gives 151 characters for the baseline selection against a 150-character limit, versus 139 for the candidate. The [comparison](compare-runs.mjs) passed its two-sided gate using core acceptance, and returned false under strict acceptance because of that baseline overrun.
+
+**Earlier runs.** The previous six retained examples combined the final routing condition for cases 1–4 and the earlier file-input condition for 5–6. Their sums were 180.67 s, 938,599 total tokens and 36,362 input tokens outside cache. Relative to those samples the new group used 36.12% fewer total tokens but more uncached input. The matched rerun above is the primary comparison.
+
+**Separate transfer check.** In a seventh fresh session the candidate read the previous receipt, retained the unchanged east count of 17, replaced the west count of 10 with 8 + 6 and reported 31 instead of 27. Shipment confirmation stayed pending. This check is outside the paired totals. The tests do not establish cross-client performance or live business results. No new Antigravity measurement is included.
+
 ## Everyday tasks in fresh sessions — 2026-12-12
 
 The [X11 cases](test-cases.md#x11--everyday-work-without-a-skill-name) used the 3.5.0 baseline with unreleased revision `review-20261212.1`. Entry SHA-256 (UTF-8, LF): `70ec307ba501dde1439a9831b09199461228bc5ca6e1e338a4075b961a8aea28`. Each user message omitted the Skill name, version, path and invocation. Repeated prompts were byte-identical. Each process started a fresh session in a separate neutral workspace. Only cases 5 and 6 had local task inputs. No workspace included a Skill copy or routing file.
