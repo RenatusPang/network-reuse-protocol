@@ -1,6 +1,6 @@
 # Multi-agent handoff
 
-> **Active 3.3.0 guidance.** Use a handoff only when work is genuinely split. A single agent should not create a multi-agent ceremony.
+> Use a handoff only when work is genuinely split. A single agent should not create a multi-agent ceremony.
 
 ## When to split
 
@@ -30,6 +30,8 @@ Default to one helper, at most two, unless the user explicitly authorizes more.
 | Verifier | independent check against acceptance criteria | rewrite the artifact to make it pass |
 
 One agent may hold more than one role in a small task. High-risk work should separate builder and verifier.
+
+For background sessions, send the minimum relevant facts and acceptance conditions. Keep tracking fields in the owner’s record. Check [loading, rule use and delivery](../COMPATIBILITY.md#headless-handoffs-and-verification) separately.
 
 ## Required handoff fields
 

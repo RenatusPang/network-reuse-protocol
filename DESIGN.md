@@ -78,17 +78,19 @@ The protocol never creates this tree automatically. A project may use another lo
 
 ## Modes
 
+Use [the entry point](SKILL.md#pick-the-smallest-mode) for the shared rules across clients. Choose the highest applicable mode for each action. Editing two local labels stays Quick. Choosing between two existing tools is Standard even with zero edits. A single production write is High-risk. Reviewing a proposed change does not grant authority to execute it.
+
 ### Quick
 
 Use for a known fact, a reversible local edit, or a task already answered by the project. Check the shelf and act. Do not create a search log, inventory, score, or ledger. A one-line receipt is enough.
 
 ### Standard
 
-Use when choosing a tool, library, model, plugin, workflow, or architecture. Search 1–3 candidates, use 1–2 primary sources, run the hard gates, score the differences that matter, and return one decision. If the choice is low-impact, a single primary source plus a first-hand check is enough.
+Use when choosing a tool, library, model, plugin, workflow or architecture, or judging delivery against acceptance criteria. Search 1–3 candidates, use 1–2 primary sources, run the hard gates, score the differences that matter, and return one decision. If the choice is low-impact, a single primary source plus a first-hand check is enough.
 
 ### High-risk
 
-Use for money, production, credentials, compliance, irreversible data, publication, or shared external state. Add:
+Use for money, production, credentials, compliance, irreversible changes, publication, shared writes, deletion or migration. Add:
 
 - primary evidence and a counter-example check;
 - license, security, environment, authority, privacy, and budget gates;

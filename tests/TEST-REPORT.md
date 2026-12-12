@@ -1,5 +1,18 @@
 # Network Reuse Protocol test report
 
+## Maintenance review — 2026-12-12
+
+The [client observations](BEHAVIOR-EVIDENCE.md#everyday-tasks-in-fresh-sessions--2026-12-12) distinguish automatic reads under local routing from correct answers without a read. No new release has been published for this revision.
+
+| Check | Evidence |
+| --- | --- |
+| Entries and mode table | Two Codex installations and one Antigravity installation had identical entry hashes. An older forwarder resolved to the same entry. Local references and scoped extensions were retained separately. |
+| Package boundary | The builder excluded a synthetic extra record. The checker rejected deliberate contamination and missing required guidance. Source and package directory links were rejected, and the builder refused an existing destination. |
+| Version consistency | Twenty supporting documents inherited the entry version. The mutation suite rejected stale banners, lost scope and changed mode precedence. |
+| Rollback pin | The expected annotated tag passed. Both refs in a disposable fixture were then retargeted to the same wrong main ancestor and the commit check failed. Missing Git yielded two skipped checks and exit 2. |
+
+Use the [current acceptance criteria](acceptance-criteria.md) for maintainer commands. Earlier reports below retain the conditions of those runs.
+
 ## Whole-protocol candidate review — 2026-12-06
 
 Codex and Antigravity used the tagged v3.4.1 Skill in Standard mode. Codex reviewed search, selection, inventory, and cost. Antigravity directly read the other four capability references in an isolated CLI workspace and reviewed the proposed changes in a second turn. Candidate revisions build on `6f884f04bb8d9dbefaa61575b71c152c7f05380c`. Published release evidence remains in [BEHAVIOR-EVIDENCE.md](BEHAVIOR-EVIDENCE.md).

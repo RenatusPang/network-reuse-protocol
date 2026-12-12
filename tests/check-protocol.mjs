@@ -7,6 +7,7 @@ import { dirname, resolve, relative, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { packageFiles } from './package-files.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(here, '..');
@@ -139,46 +140,7 @@ function checkLocalLinks(file) {
   return links.length;
 }
 
-const required = [
-  'CHANGELOG.md',
-  'SKILL.md',
-  'README.md',
-  'LICENSE',
-  'DESIGN.md',
-  'COMPATIBILITY.md',
-  'reuse-radar.md',
-  'decisions/README.md',
-  'decisions/2026-11-03-keep-3.1.0-active.md',
-  'decisions/2026-11-03-promote-3.2.0.md',
-  'decisions/2026-11-04-promote-3.3.0.md',
-  'records/README.md',
-  'references/README.md',
-  'references/global-search.md',
-  'references/evidence-and-scoring.md',
-  'references/resource-inventory.md',
-  'references/cost-control.md',
-  'references/multi-agent-handoff.md',
-  'references/security-governance.md',
-  'references/validation.md',
-  'references/knowledge-retention.md',
-  'templates/README.md',
-  'templates/task-handoff.md',
-  'templates/resource-inventory.md',
-  'templates/cost-ledger.md',
-  'templates/validation-report.md',
-  'templates/reuse-radar.md',
-  'templates/decision-record.md',
-  'templates/task-record.md',
-  'tests/test-cases.md',
-  'tests/acceptance-criteria.md',
-  'tests/check-protocol.mjs',
-  'tests/TEST-REPORT.md',
-  'tests/BEHAVIOR-EVIDENCE.md',
-  'tests/build-package.mjs',
-  'tests/check-package.mjs',
-  'tests/test-missing-git.mjs',
-  'tests/test-search-regression.mjs'
-];
+const required = [...packageFiles, 'tests/build-package.mjs'];
 
 check('required release directory and file structure', () => {
   const missing = required.filter((p) => !existsSync(resolve(repoRoot, p)));
@@ -194,6 +156,8 @@ check('release SKILL frontmatter is standard and active', () => {
   assert(extra.length === 0, 'non-standard top-level fields: ' + extra.join(', '));
   assert(top.name === 'network-reuse-protocol', 'bad name');
   assert(top.license === 'MIT', 'bad license');
+  assert(top.description.includes('选型') && top.description.includes('验收') &&
+    top.description.includes('Skip routine'), 'missing discovery or negative-control scope');
   assert(top.description.length > 0 && top.description.length <= 1024, 'description length');
   assert(top.compatibility.length > 0 && top.compatibility.length <= 500, 'compatibility length');
   assert(/^\d+\.\d+\.\d+$/.test(metadata.version ?? ''), 'metadata.version not semver: ' + metadata.version);
@@ -222,6 +186,19 @@ check('release status is explicit; historical records stay historical', () => {
   assert(readme.includes('**Active release.**'), 'README active-release statement missing');
   assert(read(resolve(repoRoot, 'SKILL.md')).includes('Active release.'), 'SKILL release statement missing');
   const { metadata } = parseFrontmatter(read(skillPath));
+  const entry = read(skillPath);
+  for (const file of packageFiles.filter(p => p.endsWith('.md') &&
+    /^(references\/|templates\/|records\/README|decisions\/README|reuse-radar|tests\/(?:test-cases|acceptance-criteria))/.test(p))) {
+    const preface = read(resolve(repoRoot, file)).split('\n').slice(0, 4).join('\n');
+    assert(!/Active (?:v)?\d+\.\d+\.\d+|^# .*Network Reuse Protocol \d+\.\d+\.\d+/im.test(preface),
+      file + ' must inherit version from SKILL.md');
+  }
+  assert(entry.includes('highest matching mode per action') && entry.includes('File count alone never escalates risk'),
+    'missing mode precedence');
+  const modes = entry.match(/^\| (?:Quick|Standard|High-risk) \| .*$/gm) ?? [];
+  assert(modes.length === 3 && modes[0].startsWith('| Quick |') && modes[1].startsWith('| Standard |') &&
+    modes[2].startsWith('| High-risk |') && modes[2].includes('production') &&
+    modes[2].includes('shared writes'), 'incomplete shared mode table');
   const releaseHeadings = [
     ['README.md', 'Network Reuse Protocol ' + metadata.version + ' · 全网复用模式'],
     ['DESIGN.md', 'Design — Network Reuse Protocol ' + metadata.version],
@@ -340,6 +317,7 @@ check('test case count and global IDs are present', () => {
   const ids = text.match(/^### [A-Z][0-9]+/gm) || [];
   assert(ids.length >= 20, 'only ' + ids.length + ' cases');
   assert(ids.some((x) => x.includes('G1')) && ids.some((x) => x.includes('X4')), 'missing case range');
+  for (const id of ['X10', 'X11', 'X12']) assert(ids.includes('### ' + id), 'missing case ' + id);
   return ids.length + ' cases';
 });
 
@@ -396,10 +374,16 @@ check('release changelog preserves release history', () => {
   assert(changes.includes('`v3.1.0`'), 'rollback tag missing from changelog');
   const decisions = read(resolve(repoRoot, 'decisions/README.md'));
   assert(decisions.includes('Promote 3.3.0 to the active release'), 'promotion decision index entry missing');
-  assert(decisions.includes('| accepted |'), 'promotion decision status missing');
+  assert(/^\| .*NRP-DEC-330-001 .*\| superseded \|/m.test(decisions), 'historical 3.3.0 promotion still marked current');
   assert(decisions.includes('| superseded |'), 'old decision is not marked superseded');
   return metadata.version + ' changelog entry and prior release history verified';
 });
+
+// Reviewed release commits. Never derive the expected target from mutable refs.
+const rollbackPins = new Map([
+  ['3.4.1', 'cad36ab10ce81d443ac8835a324683235c49bade'],
+  ['3.5.0', '58b81a8d387ed2934f45060503eeeee98dd33d68']
+]);
 
 check('remote main is independently verified', () => {
   const mainRef = 'refs/heads/main';
@@ -440,9 +424,12 @@ check('local Git and rollback tag are consistent', () => {
     throw unavailable('local Git check', error);
   }
   assert(tagType === 'tag', rollbackRef + ' is not an annotated tag');
+  const expected = rollbackPins.get(metadata.supersedes);
+  assert(expected, 'no reviewed rollback commit for ' + rollbackRef);
+  assert(tagCommit === expected, rollbackRef + ' rollback commit mismatch: expected ' + expected + ', got ' + tagCommit);
   assert(git(['merge-base', originMain, head]) === originMain, 'checkout does not contain the current origin/main');
   assert(git(['merge-base', tagCommit, originMain]) === tagCommit, 'rollback tag is outside the main history');
-  return 'origin/main=' + originMain.slice(0, 7) + ' is in HEAD; v' + metadata.supersedes + '=' + tagCommit.slice(0, 7);
+  return 'origin/main=' + originMain.slice(0, 7) + ' is in HEAD; v' + metadata.supersedes + '=' + tagCommit;
 });
 
 check('README links every capability reference', () => {
@@ -496,7 +483,7 @@ check('acceptance criteria covers the twelve engineering tests', () => {
   const rows = text.match(/^\| [0-9]+ \|/gm) || [];
   assert(rows.length >= 12, 'only ' + rows.length + ' engineering rows');
   for (const term of ['Skill file structure', 'Markdown format', 'relative paths', 'Directory structure', 'Resource inventory', 'Task handoff', 'Cost ledger', 'L1–L4', 'three project scenarios', 'rollback baseline', 'Cross-platform', 'Release tags and main']) {
-    assert(text.includes(term), 'missing test: ' + term);
+    assert(text.toLowerCase().includes(term.toLowerCase()), 'missing test: ' + term);
   }
   return rows.length + ' engineering tests';
 });

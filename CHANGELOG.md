@@ -2,6 +2,14 @@
 
 All notable changes to Network Reuse Protocol are recorded here. A changelog entry records the change; it does not by itself prove installation or business effect.
 
+## Unreleased
+
+- Use one mode table across clients. Decide per action by consequence, independent of file count.
+- Build from an explicit distribution list. Reject missing, extra or linked package entries.
+- Describe common tasks in Chinese and English. Test implicit selection, observable actions and delivery separately, including a negative control.
+- Read version and revision from the entry point. Remove stale active labels from supporting guides and templates. Check actual pointer targets when installing.
+- Compare the annotated rollback tag with its reviewed full commit as well as upstream and main history.
+
 ## 3.5.0 — 2026-12-06
 
 Reviews all eight capabilities and promotes the improvements from [PR #2](https://github.com/RenatusPang/network-reuse-protocol/pull/2). Rollback baseline is `v3.4.1`.

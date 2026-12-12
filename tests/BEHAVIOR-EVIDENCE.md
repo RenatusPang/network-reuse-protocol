@@ -1,5 +1,33 @@
 # Behavior and client-load evidence
 
+## Everyday tasks in fresh sessions — 2026-12-12
+
+The [X11 cases](test-cases.md#x11--everyday-work-without-a-skill-name) used the 3.5.0 baseline with unreleased revision `review-20261212.1`. Entry SHA-256 (UTF-8, LF): `70ec307ba501dde1439a9831b09199461228bc5ca6e1e338a4075b961a8aea28`. Each user message omitted the Skill name, version, path and invocation. Repeated prompts were byte-identical. Each process started a fresh session in a separate neutral workspace. Only cases 5 and 6 had local task inputs. No workspace included a Skill copy or routing file.
+
+### Observations by condition
+
+| Client and condition | Cases | Successful reads | Result |
+| --- | --- | --- | --- |
+| Codex CLI 0.177.1, updated description and pre-existing optional guidance | 1–4 | 0 of 3 positive tasks | All four answers met the task criteria. Two traces warned that the client removed Skill descriptions to fit its context budget. |
+| Codex, conditional reminder alongside general instructions | 1–4 | 0 of 3 | All four answers passed. The reminder alone did not demonstrate loading. |
+| Codex, classify the task before choosing a shortcut | 1–4 | 0 of 3 | The three relevant tasks attempted the entry read. The shell could not start. All four answers passed. A separate shell diagnostic repeated case 1 with the same outcome. |
+| Codex, same priority rule, file inputs | 5–6 | 2 of 2 | After shell failures an authorized read-only tool returned the entry text and the local inputs. Both answers passed. |
+| Codex, explicit same-file read-only fallback in the standing instruction | 1–4 | 3 of 3 | Each relevant run recovered from the failed shell read and returned the full entry. All answers passed. The rewrite control used no tools. |
+| Antigravity CLI 1.5.25 | 1–2 | Unevaluated | Both sessions reported exhausted individual quota before inference, with zero model tokens. Further runs paused. Local installation and routing checks do not demonstrate activation. |
+
+The host instruction routes task categories to an installed file. This measures **unprompted use with local routing**. It does not establish reliable discovery from the description alone. No positive credit was awarded for a command that merely contained a path, a failed read or an answer with no read evidence. The full text returned by each credited tool call matched the tested entry after normalizing line endings and surrounding whitespace. The three inline reads and two file-based reads came from different conditions.
+
+### Work checked independently
+
+- **Selection.** The answer chose the existing offline Power Query workflow, protected leading zeros and checked all 12 source files on refresh.
+- **Acceptance.** The answer rejected a total of 215 against 205, identified the excess of 10, and kept the second recipient’s delivery time unconfirmed.
+- **Handoff.** The answer supplied 20 and 25 sets, 45 total, and held the venue pending the required confirmation.
+- **Control.** The rewrite preserved the Friday deadline in one sentence. All four control sessions had no observed entry read.
+- **Cost.** The response subtracted 1,000 cache hits from 3,000 input units once. It calculated 10.50 and flagged a 1.50 overstatement.
+- **Missing receipt.** The answer excluded two canceled rows, supplied 5 and 3 sets, and left the courier time unresolved. The original fixture files were unchanged.
+
+These are synthetic output checks and observations of rule-consistent behavior. The initial answers also passed without an observed read. No causal improvement in answer quality, sustained reliability, desktop behavior or live business result is claimed.
+
 ## 3.5.0 headless verification observations — 2026-12-07
 
 The reviewer replayed three retained background CLI traces from December 6 against [X10](test-cases.md#x10--distinguish-headless-loading-from-delivery). The original tasks asked for a Windows CSV validation plan without naming the Skill. Codex and Antigravity started fresh sessions in neutral workspaces.

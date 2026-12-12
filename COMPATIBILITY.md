@@ -165,6 +165,14 @@ Those are L2/L3/L4 questions. Test them in the target environment when a compati
 
 Give the agent the minimum facts, the authorized source or artifact when needed, and a concrete acceptance condition. A self-contained read-only decision can go straight to a conclusion. If a required input is unavailable, use the existing [blocked-step receipt](references/blocked-and-unexecutable.md#receipt-for-a-blocked-step) and retain any independent output that can be verified.
 
+A client may omit descriptions when its skill list exceeds the available context. Where supported, an optional standing instruction can route tool choices, delivery acceptance and interrupted handoffs to the installed entry. Exclude routine rewrites and arithmetic. Respect task-specific limits and keep the real installation path local. Record the instruction as a separate condition from client discovery with descriptions alone.
+
+Example for an existing client instruction file, using the actual installed path in place of the placeholder:
+
+> Classify the task before choosing a shortcut. For tool selection, reuse versus rewrite, AI usage accounting, delivery acceptance, handoffs or blocked work, read `<installed entry>` once before deciding. Use only the relevant guidance. Keep the user’s evidence and permission limits. For an unavailable shell, use a permitted read-only reader on the same file if available. Skip routine writing, translation and simple arithmetic.
+
+Test the route against the same prompts before and after changes. Record attempted reads separately from completed reads. A quota error before inference leaves the test unevaluated.
+
 When checking client behavior, record the client version, invocation type, and three pieces of evidence separately.
 
 | Check | Evidence |
