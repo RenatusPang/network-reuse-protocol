@@ -4,6 +4,11 @@ All notable changes to Network Reuse Protocol are recorded here. A changelog ent
 
 ## Unreleased
 
+### Response-time review
+
+- Record two timing experiments with the original six prompts and a separate repeat. Retain the preceding runtime rules because the changes did not show a consistent advantage.
+- Report the direction and size of paired time changes alongside totals. Keep the original quality and loading gates.
+
 ### Measured workflow revision
 
 - Prefer a proven, authorized reader for the same environment and combine independent known inputs when each result remains visible.

@@ -47,20 +47,39 @@ function summarize(group) {
   return s;
 }
 
+// Round symmetrically to milliseconds before counting ties.
+function roundedSeconds(delta) {
+  if (Math.abs(delta) > Number.MAX_SAFE_INTEGER / 1000) return delta;
+  // A picosecond absorbs subtraction noise at half-millisecond boundaries.
+  return Math.sign(delta) * Math.round(Math.abs(delta) * 1000 + 1e-9) / 1000;
+}
+
+function summarizeLatency(deltas) {
+  deltas.sort((x, y) => x - y);
+  const faster = deltas.filter(d => roundedSeconds(d) < 0).length;
+  const slower = deltas.filter(d => roundedSeconds(d) > 0).length;
+  const mid = Math.floor(deltas.length / 2);
+  const median = deltas.length % 2 ? deltas[mid] : deltas[mid - 1] / 2 + deltas[mid] / 2;
+  return { faster, slower, tied: deltas.length - faster - slower,
+    medianDeltaSeconds: roundedSeconds(median), worstDeltaSeconds: roundedSeconds(deltas.at(-1)) };
+}
+
 try {
   check(process.argv.length === 4, 'Expected before.json and after.json');
   const [a, b] = process.argv.slice(2).map(readGroup);
   const pairs = a.size;
   check(pairs === b.size, 'Unpaired groups');
+  const deltas = [];
   for (const [id, row] of a) {
     check(b.has(id), 'Unpaired id');
     for (const key of ['promptHash', 'fixtureHash', 'expectedLoad'])
       check(row[key] === b.get(id)[key], 'Mismatch in ' + key);
+    deltas.push(b.get(id).seconds - row.seconds);
   }
   const before = summarize(a), after = summarize(b);
   const gatePassed = [before, after].every(s =>
     s.accepted === pairs && s.hits === s.expectedLoads && !s.falsePositives);
-  console.log(JSON.stringify({ pairs, before, after, gatePassed }));
+  console.log(JSON.stringify({ pairs, before, after, gatePassed, latency: summarizeLatency(deltas) }));
 } catch (error) {
   console.error(JSON.stringify({ error: error.message }));
   process.exitCode = 1;

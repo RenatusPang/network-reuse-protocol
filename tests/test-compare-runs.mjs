@@ -30,6 +30,21 @@ try {
     falsePositives: 0, accepted: 2 });
   assert.deepEqual(result.after, { ...result.before, seconds: 3, meanSeconds: 1.5,
     input: 19, uncached: 3, total: 27 });
+  assert.deepEqual(result.latency, { faster: 1, slower: 0, tied: 1,
+    medianDeltaSeconds: -0.5, worstDeltaSeconds: 0 });
+  const c = { ...a, id: 'private-marker-id', seconds: 0.2 };
+  const mixed = run([a, b, c], [{ ...c, seconds: 0.3 }, { ...a, seconds: 1.8 },
+    { ...b, seconds: 0.5 }]);
+  assert.ok(mixed.after.seconds < mixed.before.seconds);
+  assert.equal(mixed.gatePassed, true);
+  assert.deepEqual(mixed.latency, { faster: 1, slower: 2, tied: 0,
+    medianDeltaSeconds: 0.1, worstDeltaSeconds: 0.3 });
+  assert.deepEqual(run([a], [{ ...a, seconds: 1.4999 }]).latency,
+    { faster: 0, slower: 0, tied: 1, medianDeltaSeconds: 0, worstDeltaSeconds: 0 });
+  assert.deepEqual(run([a], [{ ...a, seconds: 1.5005 }]).latency,
+    { faster: 0, slower: 1, tied: 0, medianDeltaSeconds: 0.001, worstDeltaSeconds: 0.001 });
+  assert.deepEqual(run([a, b], [{ ...a, seconds: 1.499 }, { ...b, seconds: 2.498 }]).latency,
+    { faster: 2, slower: 0, tied: 0, medianDeltaSeconds: -0.002, worstDeltaSeconds: -0.001 });
   assert.equal(run([{ ...a, accepted: false }], [a]).gatePassed, false);
   assert.equal(run([a], [{ ...a, loaded: false }]).gatePassed, false);
   const extra = run([b], [{ ...b, loaded: true }]);

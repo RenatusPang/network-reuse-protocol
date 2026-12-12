@@ -109,6 +109,12 @@ Run `node tests/compare-runs.mjs before.json after.json` from the checkout. Each
 
 An invalid pairing exits 1. A valid comparison outputs both groups and `gatePassed`. This flag requires all deliveries and all activation expectations to pass on both sides. Compare timing, usage and stability independently. Inspect raw results when the flag is false.
 
+### Inspect individual delays
+
+The `latency` output pairs rows by ID. A negative delta means the new run was faster. Report the faster, slower and tied counts, median of the paired deltas, and largest delta, in seconds to millisecond precision. The largest delta is still negative if every run improved. Keep per-case timings visible. A faster total can coexist with several regressions.
+
+Time the full request from invocation to completion. Tool-side start and finish receipts measure only that operation, excluding client discovery, queuing and answer generation. Never assign the remaining time to a specific cause without separate evidence. Keep focused repeats separate from the original suite. Treat one observation per case as a sample, not a guarantee.
+
 ## Cost ledger
 
 Use [../templates/cost-ledger.md](../templates/cost-ledger.md). Minimum columns:

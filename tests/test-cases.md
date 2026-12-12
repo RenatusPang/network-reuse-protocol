@@ -301,6 +301,12 @@ Run X11 before and after a change with one fresh process per task. Preserve exac
 
 Use [compare-runs.mjs](compare-runs.mjs) for comparable complete records. [Regression tests](test-compare-runs.mjs) check pairing, counts, invalid data and the quality gate. Do not equate prompt caching, token counts or wall time with billed savings.
 
+### X15 — Bound extra work without skipping evidence
+
+Run the full paired suite, then report any targeted repeat separately. A supplied set of complete facts supports a bounded decision after checking the gates. A source explicitly required by the user still needs a real check. A missing input confirmed by the authorized source leaves its result pending while independent output can be delivered. An ambiguous write still requires reconciliation.
+
+Test a mixed timing result where a faster aggregate hides individual slowdowns. Keep paired differences separate from differences between the group medians. Verify the rewrite control, full-entry reads, length limits, artifact content and unchanged fixtures regardless of timing.
+
 ## Coverage map
 
 | Capability | Cases |
@@ -308,7 +314,7 @@ Use [compare-runs.mjs](compare-runs.mjs) for comparable complete records. [Regre
 | Global search | G2, G3, B1, C1 |
 | Decision and scoring | G2, G3, A1, B2 |
 | Inventory | G4, A1, X3, X12 |
-| Cost control | G5, A4, B2, X11, X14 |
+| Cost control | G5, A4, B2, X11, X14, X15 |
 | Multi-agent | G6, A2, X11 |
 | Security governance | G7, B3, X1, X2, X4 |
 | L1–L4 validation | G8, A3, B4, C4, X10, X11 |

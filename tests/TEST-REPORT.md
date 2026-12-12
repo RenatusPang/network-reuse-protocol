@@ -1,5 +1,9 @@
 # Network Reuse Protocol test report
 
+## Response-time experiments — 2026-12-12
+
+The [follow-up timing results](BEHAVIOR-EVIDENCE.md#response-time-by-task--2026-12-12) preserve both trials, including the slower cases. The comparison now reports faster, slower and tied pairs, median time change and largest time change. Tests cover reordered pairs, odd and even counts, millisecond ties, and a faster total despite more slowdowns. The shared entry and local activation instructions remain on the prior revision.
+
 ## Paired performance review — 2026-12-12
 
 The [measured results](BEHAVIOR-EVIDENCE.md#paired-runs-with-ordinary-prompts--2026-12-12) cover six fresh sessions per revision plus a separate changed-input handoff. Elapsed time and token counters are specific to those runs. The optional [comparison regression](test-compare-runs.mjs) checks invalid pairs, cache accounting, quality loss, missed reads and unintended activation independently of the observed model outputs.

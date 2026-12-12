@@ -1,5 +1,47 @@
 # Behavior and client-load evidence
 
+## Response time by task — 2026-12-12
+
+[Matched timing review](test-cases.md#x15--bound-extra-work-without-skipping-evidence) in Codex CLI 0.177.1. The baseline reuses the six retained results from `review-20261212.2`. A and B use the same `review-20261212.3` entry (SHA-256 `d4061af8bfe2a79a2212c91096f8894847966eff6a2f02bfc3be007448238b19`). A explicitly asked the local client to look up a reader by full name. B changed only the reader-selection instruction, reusing the previously verified reader preference. All three groups used fresh sessions, the same ordered prompts and fixtures, and read-only permissions. Prompt text never named the Skill. Reader selection is a host setting, separate from the shared package.
+
+| Condition | Seconds | Input | Cached | Other input | Output | Total | Failed calls | Full reads | Accepted |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Baseline | 149.65 | 597,361 | 547,840 | 49,521 | 2,251 | 599,612 | 1 | 5/5 | 6/6 |
+| A | 174.50 | 793,347 | 684,288 | 109,059 | 2,715 | 796,062 | 1 | 5/5 | 6/6 |
+| B | 164.66 | 601,142 | 511,744 | 89,398 | 2,374 | 603,516 | 1 | 5/5 | 6/6 |
+
+| Case | Baseline s | A s | B s | B minus baseline s | Baseline → B tokens |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Inventory selection | 29.00 | 27.55 | 27.11 | -1.89 | 122,232 → 112,892 |
+| Report acceptance | 18.44 | 32.62 | 30.02 | +11.58 | 90,213 → 112,982 |
+| Event handoff | 26.27 | 30.02 | 29.19 | +2.92 | 90,326 → 113,313 |
+| Rewrite control | 10.96 | 13.83 | 14.73 | +3.77 | 29,344 → 27,567 |
+| Usage audit | 24.66 | 30.49 | 26.51 | +1.85 | 90,925 → 91,602 |
+| Missing courier receipt | 40.32 | 39.99 | 37.10 | -3.22 | 176,572 → 145,160 |
+
+B versus the retained baseline had 2 faster, 4 slower and 0 tied cases. The median paired change was +2.385 seconds. The largest change was +11.580 seconds. The rewrite is a negative control. The deliberately missing courier receipt must stay unverified.
+
+### Separate repeat of the three earlier slowdowns
+
+Before changing the entry, a second baseline ran the inventory, handoff and rewrite cases in that order. With A, those three ran again in the same order after the first full suite.
+
+| Case | Prior s | A s |
+| --- | ---: | ---: |
+| Inventory | 28.96 | 24.65 |
+| Handoff | 36.85 | 33.79 |
+| Rewrite | 13.02 | 14.59 |
+
+The three-case total decreased from 78.83 to 73.03 seconds. Both had two verified reads, a no-tool control and three accepted deliveries. The handoff used one fewer appendix read. This focused repeat does not represent the full suite. A was slower across all six cases than the retained baseline.
+
+Tool-side receipt durations cover the read operation alone. They exclude discovery and model time. An independent reviewer received 24 answers in randomized order per case without revision labels. All passed the requested content and format checks. Timing and cache conditions were uncontrolled. These samples do not prove a general speedup, billed savings, or performance on another client.
+
+
+### Decision and additional baseline check
+
+Keep the `review-20261212.2` runtime. Neither candidate beat the retained six-case result on time or total tokens. The timing comparison and regression coverage remain. The two experimental configurations are not enabled.
+
+For an additional baseline check, the three previously slow cases used the earlier repeat above. The other three ran after restoring the baseline. This split series took 171.75 seconds and 722,728 tokens. It is not a single ordered run. B took 7.09 seconds less than this additional baseline but 15.01 seconds more than the retained six-case run. The three supplemental answers were separately verified.
+
 ## Paired runs with ordinary prompts — 2026-12-12
 
 [Six synthetic cases](test-cases.md#x11--everyday-work-without-a-skill-name) ran once each before and after this change in Codex CLI 0.177.1. Both groups used fresh ephemeral sessions, local host routing, read-only workspaces, the same task order and unchanged model settings. The user prompts never named the Skill. Compared prompt and fixture hashes matched. Each run was timed from CLI invocation to exit. All times include client startup and tools. Baseline first, candidate second. Cache state, provider latency and model behavior were not controlled.

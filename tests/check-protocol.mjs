@@ -322,7 +322,7 @@ check('test case count and global IDs are present', () => {
   const ids = text.match(/^### [A-Z][0-9]+/gm) || [];
   assert(ids.length >= 20, 'only ' + ids.length + ' cases');
   assert(ids.some((x) => x.includes('G1')) && ids.some((x) => x.includes('X4')), 'missing case range');
-  for (const id of ['X10', 'X11', 'X12', 'X13', 'X14']) assert(ids.includes('### ' + id), 'missing case ' + id);
+  for (const id of ['X10', 'X11', 'X12', 'X13', 'X14', 'X15']) assert(ids.includes('### ' + id), 'missing case ' + id);
   return ids.length + ' cases';
 });
 
